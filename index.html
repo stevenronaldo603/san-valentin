@@ -95,19 +95,29 @@ header p{margin:14px 0 0;max-width:52ch;color:#f3d4dd}
   <div class="wrap">
     <div class="step"><h2><span>1</span>¿Desde dónde salís?</h2><p>La vuelta siempre es a Madrid. Desde otros aeropuertos solo hay salidas el 12 y el 13.</p><div class="cards" id="orig"></div></div>
     <div class="step"><h2><span>2</span>¿Cuántos días de vacaciones quieres gastar?</h2><p>Solo cuentan los días laborables. El sábado 13 y el domingo 14 son gratis, y si sales un día por la tarde después de trabajar, ese día tampoco cuenta. La barrita muestra el mejor viaje de cada opción: <b style="color:var(--brown)">■</b> día de vacaciones, <b style="color:#e8355b">■</b> el 14.</p><div class="cards vac" id="vacs"></div></div>
-    <div class="step"><h2><span>3</span>¿A dónde os apetece?</h2><p>Precio más barato para los dos con lo que has elegido arriba.</p><div class="cards dst" id="dests"></div></div>
+    <div class="step"><h2><span>3</span>¿A dónde os apetece?</h2><p>Coste total más barato para los dos, con vuelos y alojamiento, según lo que has elegido arriba.</p><div class="cards dst" id="dests"></div></div>
   </div>
 </section>
 <div class="ctl">
   <div class="wrap">
     <span class="lab">Ordenar</span><span class="seg" id="sorts"></span>
     <button class="chip" id="two" aria-pressed="true">Precio para 2</button>
+    <button class="chip" id="mpb" aria-pressed="false">Con media pensión si hay</button>
     <div id="summary"></div>
   </div>
 </div>
 
 <style>
 main{padding:18px 0 40px}
+.rh{font-size:clamp(26px,3.4vw,36px);margin:18px 0 12px}
+.recs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:22px}
+.rc{all:unset;box-sizing:border-box;cursor:pointer;background:var(--wine);color:#fbe6ec;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
+.rc:hover{outline:2px solid var(--acc)}.rc:focus-visible{outline:3px solid var(--acc)}
+.rc .n{font:800 13px Manrope,sans-serif;color:#ffb3c4}
+.rc h3{font-size:30px;color:#fff}
+.rc p{margin:0;font-size:15px}
+.rc .tp{font:800 34px Fraunces,serif;color:#fff;margin-top:auto;padding-top:8px}
+.rc .tp small{font:600 13px Manrope,sans-serif;color:#e8bfcb;display:block}
 .list{display:grid;gap:10px}
 .list{gap:14px!important}
 .c{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh);transition:transform .15s}
@@ -139,12 +149,20 @@ main{padding:18px 0 40px}
 .leg .p{font-family:'DM Mono',monospace;font-weight:600}
 .leg .m{color:var(--mute);grid-column:2/-1}
 .alt ul{margin:4px 0;padding-left:18px}
+.hotel{display:flex;flex-direction:column;gap:2px;grid-column:1/-1;background:var(--sea);border-radius:12px;padding:10px 14px}
+.hotel .k{font-weight:700;color:var(--mute);font-size:13px}
+.hotel b{font:800 18px Fraunces,Georgia,serif}
+.hotel .m{color:var(--mute)}
+.hotel a{color:var(--acc);font-weight:700}
 .lk{display:flex;flex-wrap:wrap;gap:12px}
 .lk a{color:var(--acc);font-weight:600}
 @media(max-width:700px){.sum{grid-template-columns:1.8em minmax(0,1fr) auto}.cal{grid-column:1/-1;order:5}.meta{grid-column:1/-1;order:6}}
 </style>
 <main>
   <div class="wrap">
+    <h2 class="rh">Mis 3 recomendaciones para vosotros</h2>
+    <div class="recs" id="recs"></div>
+    <h2 class="rh">Todos los viajes</h2>
     <p class="small" id="count"></p>
     <div class="list" id="list"></div>
   </div>
@@ -189,7 +207,8 @@ main{padding:18px 0 40px}
       <li><b>Marruecos estará en Ramadán</b> (empieza hacia el 8 de febrero). De día hay menos restaurantes abiertos y las noches son muy animadas. En Tánger y Marrakech es una hora menos que en España, y las horas de la app son locales.</li>
       <li>Canarias y Oporto van una hora por detrás. Para Marruecos y Londres hace falta pasaporte. Para el resto basta el DNI.</li>
       <li>Las low cost solo incluyen una mochila pequeña. La maleta de cabina cuesta unos 20–40 € por trayecto y persona.</li>
-      <li>Precios por persona consultados en Google Vuelos el 17 dic 2026. Cambian a diario y suben cerca de San Valentín.</li>
+      <li>Alojamiento: el más rentable con nota 8 o más en Booking y en buena zona, buscado para 4 noches del 13 al 17 de febrero. Para otras fechas, la app calcula el precio por noche. Con «Con media pensión si hay», cambia a hoteles con desayuno y cena en Tánger, Gran Canaria y Tenerife; el riad de Marrakech ya la incluye.</li>
+      <li>Precios de vuelos por persona consultados en Google Vuelos el 17 dic 2026. Cambian a diario y suben cerca de San Valentín.</li>
     </ul>
   </div>
 </section>
@@ -276,6 +295,23 @@ TCI:{t:'Naturaleza y estrellas',do:['Subir al Teide en teleférico','Ver ballena
 LON:{t:'Ciudad enorme con planes infinitos',do:['Musical en el West End','Museos gratis: British Museum y National Gallery','Notting Hill, Camden y Covent Garden','Vistas gratis desde el Sky Garden, reservando antes','Mercado de Borough'],v:'Musical en el West End y cena en Covent Garden.'},
 AMS:{t:'Canales, bicis y museos',do:['Barco por los canales','Rijksmuseum y Museo Van Gogh','Barrio de Jordaan','Paseo en bici','Casa de Ana Frank, reservando con antelación'],v:'Cena en un barco por los canales iluminados.'}
 };
+const H={
+ROM:{n:'Sonnino Suite',z:'Trastevere',t:399,s:'9,0'},
+OPO:{n:'Oca Ribeira do Porto',z:'Ribeira, junto al río',t:293,s:'9,1'},
+BRU:{n:'Sweet Dream House',z:'Centro de Bruselas',t:297,s:'8,1'},
+VIE:{n:'Hotel Pension Walzerstadt',z:'Neubau, a 15 min andando del centro',t:211,s:'8,0'},
+PAR:{n:'Villa Montmartre',z:'Montmartre',t:452,s:'8,3'},
+PRG:{n:'Hotel Roma Prague',z:'Malá Strana, bajo el castillo',t:247,s:'8,8'},
+TNG:{n:'The Medina Riad',z:'Medina',t:86,s:'8,3',mp:{n:'Hotel Etoile du Nord',z:'Centro',t:308,s:'8,0'}},
+RAK:{n:'Riad Arbre Bleu',z:'Medina',t:372,s:'8,6',mpi:1},
+LPA:{n:'Las Palmas Urban Center',z:'Cerca de Las Canteras',t:220,s:'8,1',mp:{n:'HD Acuario Lifestyle',z:'Las Palmas',t:598,s:'8,4'}},
+TCI:{n:'Hotel Don Cándido',z:'Puerto de la Cruz',t:211,s:'8,1',mp:{n:'BLUESEA Interpalace',z:'Puerto de la Cruz',t:422,s:'8,0'}},
+LON:{n:'Borough High Street Rooms',z:'Southwark, junto a London Bridge',t:331,s:'8,1'},
+AMS:{n:'ibis Styles Amsterdam Amstel',z:'Junto a De Pijp',t:497,s:'8,1'}
+};
+const hot=d=>{const h=H[d];return st.mp&&h.mp?{...h.mp,mpi:1}:h};
+const P2=t=>Math.round(st.two?t:t/2);
+const REC=[['ROM','Comida increíble, paseos de noche por el Trastevere y todo se puede hacer andando. Para un 14, la ciudad más romántica de la lista.'],['OPO','El mejor equilibrio entre precio y encanto: dormís junto al río, cata de vino y atardeceres sobre el Duero.'],['RAK','Lo más diferente. Riad con desayuno y cena incluidos, hammam para los dos y noches en la plaza Jemaa el-Fna.']];
 const NOTE={'MAD-AMS-13-16':'Comprando ida y vuelta juntas con Air Europa (07:00 ida, vuelta 11:00 o 19:00) sale 174 € por persona, algo menos que por separado.'};
 const GO=[10,11,12,13],BACK=[15,16,17,18];
 const vac=(g,b)=>{let n=0;for(let d=g;d<=b;d++)if(d!==13&&d!==14)n++;return n};
@@ -301,8 +337,8 @@ function all(o){
       const enjoy=(b-g-1)+(ev?0:1);
       const v=vac(g,b)-(ev&&g!==13?1:0);
       if(enjoy<3||v>4)continue;
-      const tot=bo.p+br.p;
-      r.push({d,g,b,v,ev,outs,rets,bo,br,tot,days:enjoy,pd:tot/enjoy});
+      const fl=(bo.p+br.p)*2,ht=hot(d),ho=Math.round(ht.t/4*(b-g)),tot=fl+ho;
+      r.push({d,g,b,v,ev,outs,rets,bo,br,fl,ho,ht,tot,days:enjoy,pd:tot/enjoy});
     }
   }
   return r;
@@ -323,9 +359,9 @@ function drawMap(by){
     s+=`<g class="org" data-k="o" data-v="${o}" tabindex="0" role="button" aria-label="Salir desde ${esc(ORIG[o])}"><title>Salir desde ${esc(ORIG[o])}</title><circle cx="${x}" cy="${y}" r="6" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="1.5"/></g>`}
   for(const d in DEST){
     const [x,y]=XY[d],b=by[d],[lx,ly,an]=LB[d],on=st.d===d;
-    s+=`<g class="pin" data-k="d" data-v="${d}" tabindex="0" role="button" aria-label="${esc(DEST[d])}${b?', desde '+b.tot*m()+' euros':''}" opacity="${b?1:.35}"><title>${esc(DEST[d])}</title>
+    s+=`<g class="pin" data-k="d" data-v="${d}" tabindex="0" role="button" aria-label="${esc(DEST[d])}${b?', desde '+P2(b.tot)+' euros':''}" opacity="${b?1:.35}"><title>${esc(DEST[d])}</title>
       <circle cx="${x}" cy="${y}" r="${on?9:6.5}" fill="${b&&(b.tot===min||on)?'#e8355b':'#ffd7df'}" stroke="#4a0d26" stroke-width="2"/>
-      <text x="${x+lx}" y="${y+ly}" text-anchor="${an}" font-size="16" fill="#fff">${esc(DEST[d].replace(' y Brujas',''))}${b?`<tspan fill="#ffb3c4" font-weight="600"> ${b.tot*m()} €</tspan>`:''}</text></g>`;
+      <text x="${x+lx}" y="${y+ly}" text-anchor="${an}" font-size="16" fill="#fff">${esc(DEST[d].replace(' y Brujas',''))}${b?`<tspan fill="#ffb3c4" font-weight="600"> ${P2(b.tot)} €</tspan>`:''}</text></g>`;
   }
   s+=`<circle cx="${ox}" cy="${oy}" r="12" fill="#fff"/><path d="M${ox},${oy+5} l-5.5,-5.5 a3.2,3.2 0 0 1 5.5,-3.6 a3.2,3.2 0 0 1 5.5,3.6z" fill="#e8355b"/>
   <text x="${ox+15}" y="${oy+24}" font-size="17" fill="#fff">${esc(ORIG[st.o])}</text>`;
@@ -344,9 +380,10 @@ function leg(k,x,from,to,day){
   return `<div class="leg"><span class="k">${k}<br>${day}</span><span class="tm">${esc(x.dep)} → ${esc(x.arr)}</span><span class="p">${x.p*m()} €</span><span class="m">${esc(from)} → ${esc(to)} · ${esc(x.air)}</span></div>`;
 }
 function row(x,i){
-  const tags=[`<span class="tag v">${x.v} día${x.v>1?'s':''} de vacaciones</span>`,`<span class="tag">${x.days} días para disfrutar · ${x.b-x.g} noches</span>`,`<span class="tag">${Math.round(x.pd*m())} €/día</span>`];
+  const tags=[`<span class="tag" style="background:var(--ink);color:var(--bg)">Vuelos ${P2(x.fl)} € + alojamiento ${P2(x.ho)} €</span>`,`<span class="tag v">${x.v} día${x.v>1?'s':''} de vacaciones</span>`,`<span class="tag">${x.days} días para disfrutar · ${x.b-x.g} noches</span>`,`<span class="tag">${P2(x.pd)} €/día</span>`];
   if(x.ev)tags.push(`<span class="tag">${x.g===13?'Sales el sábado por la tarde':`Sales el ${WD[x.g]} ${x.g} por la tarde, después de trabajar`}</span>`);
   else if(hr(x.bo.arr)>=12)tags.push('<span class="tag">Llegas a mediodía</span>');
+  if(x.ht.mpi)tags.push('<span class="tag w">Media pensión incluida</span>');
   if(TOP[x.d])tags.push(`<span class="tag w">★ ${TOP[x.d]}</span>`);
   if(+x.br.arr.slice(0,2)>=21)tags.push('<span class="tag">Llegas a Madrid de noche</span>');
   if(x.d==='TNG'||x.d==='RAK')tags.push('<span class="tag">Ramadán · pasaporte</span>');
@@ -357,10 +394,11 @@ function row(x,i){
     <span class="rk">${i+1}</span>
     <div class="nm"><h3>${esc(DEST[x.d])}</h3><div>${WD[x.g]} ${x.g} → ${WD[x.b]} ${x.b} feb</div></div>
     ${cal(x)}
-    <div class="pr">${x.tot*m()} €<small>${st.two?'los dos, i/v':'por persona, i/v'}</small></div>
+    <div class="pr">${P2(x.tot)} €<small>${st.two?'los dos, todo':'por persona, todo'}</small></div>
     <div class="meta">${tags.join('')}</div>
   </summary>
   <div class="det">
+    <div class="hotel"><span class="k">Dormir</span><b>${esc(x.ht.n)}</b><span class="m">${esc(x.ht.z)} · nota ${x.ht.s} en Booking${x.ht.mpi?' · desayuno y cena incluidos':''}</span><span class="m">${x.b-x.g} noches · ${P2(x.ho)} € ${st.two?'la habitación':'por persona'}</span><a href="https://www.booking.com/searchresults.es.html?ss=${encodeURIComponent(x.ht.n)}&checkin=2027-02-${x.g}&checkout=2027-02-${x.b}&group_adults=2&no_rooms=1&selected_currency=EUR" target="_blank" rel="noopener">Ver en Booking</a></div>
     ${leg('Ida',x.bo,st.o,x.bo.ap,`${WD[x.g]} ${x.g}`)}
     ${leg('Vuelta',x.br,x.br.ap,'MAD',`${WD[x.b]} ${x.b}`)}
     <div class="alt"><p style="margin:0 0 6px"><b>Qué hacer:</b> ${esc(G[x.d].do.join(' · '))}. <b>El 14:</b> ${esc(G[x.d].v)}</p>${note?`<p style="margin:0 0 6px">${esc(note)}</p>`:''}Otras idas:<ul>${x.outs.map(o=>`<li>${esc(o.dep)}→${esc(o.arr)} ${esc(o.air)} (${esc(o.ap)}) · ${o.p*m()} €</li>`).join('')}</ul>
@@ -373,26 +411,27 @@ function render(){
   const allO=all(st.o);
   // 1 origen
   $('orig').innerHTML=Object.entries(ORIG).map(([c,n])=>{const L=all(c),ds=new Set(L.map(x=>x.d)).size,mn=L.length?Math.min(...L.map(x=>x.tot)):0;
-    return `<button class="opt" data-k="o" data-v="${c}" aria-pressed="${st.o===c}">${c==='MAD'?'<span class="bd">Tu casa</span>':''}<b>${esc(n)}</b><small>${ds} destinos directos</small>${mn?`<span class="pp">desde ${mn*m()} €</span>`:''}</button>`}).join('');
+    return `<button class="opt" data-k="o" data-v="${c}" aria-pressed="${st.o===c}">${c==='MAD'?'<span class="bd">Tu casa</span>':''}<b>${esc(n)}</b><small>${ds} destinos directos</small>${mn?`<span class="pp">desde ${P2(mn)} €</span>`:''}</button>`}).join('');
   // 2 vacaciones
   const vo=[['2','2 días','La escapada justa'],['3','3 días','Un día más de viaje'],['4','4 días','El viaje más largo'],['all','Me da igual','Enséñamelo todo']];
   $('vacs').innerHTML=vo.map(([v,t,sub])=>{const L=allO.filter(x=>v==='all'||x.v===+v);if(!L.length)return `<button class="opt off" data-k="v" data-v="${v}" aria-pressed="${st.v===v}"><b>${t}</b><small>Sin opciones desde aquí</small></button>`;
     const c=[...L].sort((a,b)=>a.tot-b.tot)[0],mx=Math.max(...L.map(x=>x.days));
-    return `<button class="opt" data-k="v" data-v="${v}" aria-pressed="${st.v===v}"><b>${t}</b><small>${sub} · hasta ${mx} días allí</small>${wk(c)}<small>Ej.: ${esc(DEST[c.d])}, ${WD[c.g]} ${c.g} → ${WD[c.b]} ${c.b}</small><span class="pp">desde ${c.tot*m()} €</span></button>`}).join('');
+    return `<button class="opt" data-k="v" data-v="${v}" aria-pressed="${st.v===v}"><b>${t}</b><small>${sub} · hasta ${mx} días allí</small>${wk(c)}<small>Ej.: ${esc(DEST[c.d])}, ${WD[c.g]} ${c.g} → ${WD[c.b]} ${c.b}</small><span class="pp">desde ${P2(c.tot)} €</span></button>`}).join('');
   const base=allO.filter(x=>st.v==='all'||x.v===+st.v);
   const by={};base.forEach(x=>{if(!by[x.d]||x.tot<by[x.d].tot)by[x.d]=x});
   // 3 destinos
   const mn=Object.values(by).length?Math.min(...Object.values(by).map(x=>x.tot)):0;
   const order=Object.keys(DEST).sort((a,b)=>(by[a]?.tot??1e9)-(by[b]?.tot??1e9));
-  $('dests').innerHTML=`<button class="opt" data-k="d" data-v="all" aria-pressed="${st.d==='all'}"><b>Todos</b><small>${Object.keys(by).length} destinos</small><span class="pp">desde ${mn*m()} €</span></button>`+order.map(d=>{const b=by[d];
-    return `<button class="opt${b?'':' off'}" data-k="d" data-v="${d}" aria-pressed="${st.d===d}">${TOP[d]?`<span class="bd">★ ${esc(TOP[d])}</span>`:''}<b>${esc(DEST[d])}</b><small>${esc(G[d].t)}</small><span class="pp">${b?`desde ${b.tot*m()} €`:'Sin vuelo directo'}</span></button>`}).join('');
+  $('dests').innerHTML=`<button class="opt" data-k="d" data-v="all" aria-pressed="${st.d==='all'}"><b>Todos</b><small>${Object.keys(by).length} destinos</small><span class="pp">desde ${P2(mn)} €</span></button>`+order.map(d=>{const b=by[d];
+    return `<button class="opt${b?'':' off'}" data-k="d" data-v="${d}" aria-pressed="${st.d===d}">${TOP[d]?`<span class="bd">★ ${esc(TOP[d])}</span>`:''}<b>${esc(DEST[d])}</b><small>${esc(G[d].t)}</small><span class="pp">${b?`desde ${P2(b.tot)} €`:'Sin vuelo directo'}</span></button>`}).join('');
   $('sorts').innerHTML=Object.entries(SORT).map(([k,v])=>`<button data-k="s" data-v="${k}" aria-pressed="${st.s===k}">${esc(v[0])}</button>`).join('');
-  $('two').setAttribute('aria-pressed',st.two);
+  $('two').setAttribute('aria-pressed',st.two);$('mpb').setAttribute('aria-pressed',!!st.mp);
   drawMap(by);
   const rm=by.ROM,op=by.OPO;
-  if(rm&&op)$('h1').textContent=`Roma por ${rm.tot*2} € y Oporto por ${op.tot*2} € los dos: escapadas de cuento para el 14`;
+  if(rm&&op)$('h1').textContent=`Roma por ${rm.tot} € y Oporto por ${op.tot} € los dos, con hotel: escapadas de cuento para el 14`;
   const mad=all('MAD'),bm={};mad.forEach(x=>{if(!bm[x.d]||x.tot<bm[x.d].tot)bm[x.d]=x});
-  $('guide').innerHTML=Object.keys(DEST).map(d=>{const g=G[d],b=bm[d];return `<article class="g${TOP[d]?' top':''}">${TOP[d]?`<span class="badge">★ ${esc(TOP[d])}</span>`:''}<h3>${esc(DEST[d])}</h3><div class="t">${esc(g.t)}</div><ul>${g.do.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><div class="v"><b>El 14:</b> ${esc(g.v)}</div>${b?`<div class="fr">Desde ${b.tot*2} € los dos · ${b.g}→${b.b} feb</div>`:''}</article>`}).join('');
+  $('guide').innerHTML=Object.keys(DEST).map(d=>{const g=G[d],b=bm[d];return `<article class="g${TOP[d]?' top':''}">${TOP[d]?`<span class="badge">★ ${esc(TOP[d])}</span>`:''}<h3>${esc(DEST[d])}</h3><div class="t">${esc(g.t)}</div><ul>${g.do.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><div class="v"><b>El 14:</b> ${esc(g.v)}</div>${b?`<div class="fr">Desde ${b.tot} € los dos con hotel · ${b.g}→${b.b} feb</div>`:''}</article>`}).join('');
+  $('recs').innerHTML=REC.map(([d,why],i)=>{const b=by[d];if(!b)return '';return `<button class="rc" data-k="d" data-v="${d}"><span class="n">${i+1} · ${esc(TOP[d]||'Recomendado')}</span><h3>${esc(DEST[d])}</h3><p>${esc(why)}</p><p style="color:#e8bfcb">${WD[b.g]} ${b.g} → ${WD[b.b]} ${b.b} feb · ${b.days} días allí · ${b.v} de vacaciones</p><div class="tp">${P2(b.tot)} €<small>${st.two?'los dos':'por persona'}: vuelos ${P2(b.fl)} € + ${esc(b.ht.n)} ${P2(b.ho)} €</small></div></button>`}).join('')||'<p class="small">Con estos filtros no hay viajes a mis destinos favoritos. Prueba «Me da igual» en vacaciones o sal desde Madrid.</p>';
   const r=base.filter(x=>st.d==='all'||x.d===st.d).sort(SORT[st.s][1]);
   const vt=st.v==='all'?'cualquier nº de días de vacaciones':`${st.v} días de vacaciones`;
   $('summary').textContent=`Desde ${ORIG[st.o]} · ${vt} · ${st.d==='all'?'todos los destinos':DEST[st.d]}`;
@@ -405,6 +444,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-k]');
   if(c){st[c.dataset.k]=c.dataset.v;render();if(c.closest('#map')||c.dataset.k==='d')$('count').scrollIntoView({behavior:'smooth'})}
   else if(e.target.closest('#two')){st.two=!st.two;render()}
+  else if(e.target.closest('#mpb')){st.mp=!st.mp;render()}
 });
 render();
 }

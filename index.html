@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vuelos San Valentín 2027</title>
-<meta name="claude:search" content="Planificador de escapada en pareja para San Valentín de 2027. Ordena vuelos directos desde aeropuertos de España a Roma, Oporto, Bruselas y Brujas, Viena, París, Praga, Tánger, Marrakech, Canarias, Londres y Ámsterdam por precio, días de viaje y días de vacaciones, e incluye una guía de qué hacer en cada ciudad. La portada en granate muestra un mapa con rutas que salen de Madrid y el precio de cada destino, y debajo hay tarjetas con un calendario del 10 al 18 de febrero.">
+<meta name="claude:search" content="Planificador de escapada en pareja para San Valentín de 2027, con un apartado especial de Gran Canaria y Tenerife con vuelos, hoteles del sur y plan de 4 días. Ordena vuelos directos desde aeropuertos de España a Roma, Oporto, Bruselas y Brujas, Viena, París, Praga, Tánger, Marrakech, Canarias, Londres y Ámsterdam por precio, días de viaje y días de vacaciones, e incluye una guía de qué hacer en cada ciudad. La portada en granate muestra un mapa con rutas que salen de Madrid y el precio de cada destino, y debajo hay tarjetas con un calendario del 10 al 18 de febrero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -91,6 +91,49 @@ header p{margin:14px 0 0;max-width:52ch;color:#f3d4dd}
 #summary{flex:1 1 100%;font-size:14px;font-weight:600}
 @media(max-width:700px){.ctl{position:static}}
 </style>
+<style>
+.can{background:linear-gradient(180deg,light-dark(#fff1e6,#2a1608),var(--bg));padding:34px 0 20px}
+.can h2.big{font-size:clamp(30px,4.5vw,46px);max-width:20ch}
+.can>.wrap>p{max-width:66ch;color:var(--mute)}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.tabs button{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--line);background:var(--card);font:800 18px Fraunces,Georgia,serif;cursor:pointer;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:#f08a24;border-color:#f08a24;color:#fff}
+.isl{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--sh)}
+.box h3{font-size:24px;margin-bottom:8px}
+.box ul{margin:0;padding-left:18px}
+.box.full{grid-column:1/-1}
+.zone{background:light-dark(#fff1e6,#2a1608);border-radius:12px;padding:10px 14px;font-size:15px;margin-top:10px}
+.htl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ht{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:3px}
+.ht .k{font-size:12px;font-weight:800;color:#c2620e;text-transform:none}
+.ht b{font:800 19px Fraunces,Georgia,serif}
+.ht .m{font-size:14px;color:var(--mute)}
+.ht .pz{font:800 24px Fraunces,serif;color:var(--acc);margin-top:6px}
+.ht .pz small{font:600 12px Manrope,sans-serif;color:var(--mute)}
+.fx{display:grid;gap:10px}
+.fo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;align-items:center}
+.fo .d{font-weight:800}
+.fo .s{font-size:14px;color:var(--mute);grid-column:1/-1}
+.fo .p{font:800 22px Fraunces,serif;color:var(--acc);text-align:end}
+.fo .lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.fo .lk a{font-size:14px;font-weight:700;color:var(--acc)}
+.plan{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.dy{border-left:4px solid #f08a24;padding:6px 12px}
+.dy b{display:block;font:800 17px Fraunces,serif}
+.dy a{font-size:14px;color:var(--acc);font-weight:700}
+.tip{font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.isl{grid-template-columns:1fr}}
+</style>
+<section class="can" id="canarias">
+  <div class="wrap">
+    <h2 class="big">Canarias para el 14: sol en febrero a dos horas y media de Madrid</h2>
+    <p>Gran Canaria o Tenerife, con vuelos, hoteles en las mejores zonas del sur, un plan para cada día y enlaces para reservarlo todo. Todo desde Madrid y para los dos.</p>
+    <div class="tabs" id="cantabs"><button data-c="LPA" aria-pressed="true">Gran Canaria</button><button data-c="TCI" aria-pressed="false">Tenerife</button></div>
+    <div class="isl" id="canbody"></div>
+  </div>
+</section>
+
 <section class="pick">
   <div class="wrap">
     <div class="step"><h2><span>1</span>¿Desde dónde salís?</h2><p>La vuelta siempre es a Madrid. Desde otros aeropuertos solo hay salidas el 12 y el 13.</p><div class="cards" id="orig"></div></div>
@@ -310,8 +353,8 @@ PAR:{n:'Hotel Audran',z:'Montmartre',t:502,s:'8,3',u:'fr/audran'},
 PRG:{n:'Hotel Roma Prague',z:'Malá Strana, bajo el castillo',t:240,s:'8,8',u:'cz/hotelroma'},
 TNG:{n:'The Medina Riad',z:'Medina',t:86,s:'8,3',u:'ma/the-medina-riad',mp:{n:'Hotel Etoile du Nord',z:'Centro',t:306,s:'8,0',u:'ma/etoile-du-nord'}},
 RAK:{n:'Riad Arbre Bleu',z:'Medina',t:372,s:'8,6',mpi:1,u:'ma/riad-arbre-bleu'},
-LPA:{n:'Las Palmas Urban Center',z:'Cerca de Las Canteras',t:220,s:'8,1',u:'es/apartamentos-las-palmas-urban-center',mp:{n:'HD Acuario Lifestyle',z:'Las Palmas',t:582,s:'8,4',u:'es/acuario-las-palmas-de-gran-canaria'}},
-TCI:{n:'Hotel Don Cándido',z:'Puerto de la Cruz',t:211,s:'8,1',u:'es/don-candido-puerto-de-la-cruz-san-fernando',mp:{n:'BLUESEA Interpalace',z:'Puerto de la Cruz',t:422,s:'8,0',u:'es/interpalacepuertocruz'}},
+LPA:{n:'Sholeo Lodges Maspalomas',z:'Maspalomas, junto a las dunas',t:556,s:'8,8',u:'es/sholeo-lodges-maspalomas',mp:{n:'BLUESEA Marieta & Spa (solo adultos)',z:'Playa del Inglés',t:722,s:'8,3',u:'es/bluesea-marieta-and-spa'}},
+TCI:{n:'Costa Adeje Garden Aparthotel',z:'Costa Adeje, sur de Tenerife',t:708,s:'9,3',u:'es/costa-adeje-garden',mp:{n:'MYND Adeje',z:'Costa Adeje',t:850,s:'8,9',u:'es/mynd-adeje'}},
 LON:{n:'Borough High Street Rooms',z:'Southwark, junto a London Bridge',t:331,s:'8,1',u:'gb/borough-high-street-rooms'},
 AMS:{n:'ibis Styles Amsterdam Amstel',z:'Junto a De Pijp',t:497,s:'8,1',u:'nl/hotel-linda'}
 };
@@ -322,7 +365,16 @@ const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponen
 const hot=d=>{const h=H[d];return st.mp&&h.mp?{...h.mp,mpi:1}:h};
 const P2=t=>Math.round(st.two?t:t/2);
 
-const REC=[['ROM','Comida increíble, paseos de noche por el Trastevere y todo se puede hacer andando. Para un 14, la ciudad más romántica de la lista.'],['OPO','El mejor equilibrio entre precio y encanto: dormís junto al río, cata de vino y atardeceres sobre el Duero.'],['RAK','Lo más diferente. Riad con desayuno y cena incluidos, hammam para los dos y noches en la plaza Jemaa el-Fna.']];
+const REC0=1;const REC=[['LPA','Dunas, sol y pueblos de montaña: lo que más le apetece a tu chica, con hotel junto a las dunas de Maspalomas.'],['TCI','El Teide y un cielo de estrellas para el 14. Hotel en Costa Adeje, la zona con mejor clima de la isla.'],['ROM','Comida increíble, paseos de noche por el Trastevere y todo se puede hacer andando. Para un 14, la ciudad más romántica de la lista.']];
+const CAN={
+LPA:{t:'Gran Canaria',sub:'Dunas, playas y pueblos de montaña',why:['Las dunas de Maspalomas, un pequeño desierto junto al mar','Mucho sol en el sur incluso en febrero','Pueblos preciosos en el interior: Tejeda y Artenara','Más variado: playa, montaña y ciudad en un día de coche'],
+ zona:'Dormid en el sur, entre Maspalomas y Playa del Inglés: es la zona con más sol, tiene las dunas a un paseo y desde allí se llega en coche a todo. El aeropuerto está a unos 30 minutos.',
+ hotels:[{k:'Mejor calidad-precio',n:'Sholeo Lodges Maspalomas',z:'Maspalomas, a 500 m del centro',t:556,s:'8,8',r:'1.862',x:'Desayuno incluido',u:'es/sholeo-lodges-maspalomas'},{k:'Con media pensión',n:'BLUESEA Marieta & Spa (solo adultos)',z:'Playa del Inglés',t:722,s:'8,3',r:'2.124',x:'Desayuno y cena incluidos · spa',u:'es/bluesea-marieta-and-spa'},{k:'Capricho para el 14',n:'Hotel LIVVO Los Calderones',z:'Maspalomas · recomendado para adultos',t:981,s:'8,7',r:'1.147',x:'Desayuno y cena incluidos',u:'es/cooee-los-calderones-the'}],
+ plan:[['Llegada','Coche de alquiler en el aeropuerto, check-in y atardecer en las Dunas de Maspalomas y el Faro.','Dunas de Maspalomas'],['Montaña','Roque Nublo por la mañana (paseo fácil de 1 h), comida en Tejeda y miradores de Artenara.','Roque Nublo'],['San Valentín','Puerto de Mogán por la mañana, playa de Amadores y cena con vistas al mar en Meloneras.','Puerto de Mogán'],['Ciudad y vuelta','Casco antiguo de Vegueta y playa de Las Canteras de camino al aeropuerto.','Vegueta Las Palmas']]},
+TCI:{t:'Tenerife',sub:'El Teide, estrellas y acantilados',why:['Subir al Teide, el pico más alto de España','Uno de los mejores cielos de Europa para ver estrellas','Ver ballenas y delfines en barco','Acantilados de Los Gigantes y el pueblo de Masca'],
+ zona:'Dormid en Costa Adeje, en el sur: es la zona con mejor clima y los mejores hoteles, y desde allí el Teide está a menos de una hora en coche. Si podéis, volad al aeropuerto Tenerife Sur (TFS), a 20 minutos. El Norte (TFN) está a casi una hora.',
+ hotels:[{k:'Mejor calidad-precio',n:'Costa Adeje Garden Aparthotel',z:'Costa Adeje',t:708,s:'9,3',r:'910',x:'Apartamento con cocina',u:'es/costa-adeje-garden'},{k:'Con media pensión',n:'MYND Adeje',z:'Costa Adeje',t:850,s:'8,9',r:'2.076',x:'Desayuno y cena incluidos',u:'es/mynd-adeje'},{k:'Capricho para el 14',n:'Hotel Riu Arecas (solo adultos)',z:'Costa Adeje',t:1154,s:'8,7',r:'696',x:'Desayuno y cena incluidos',u:'es/riu-arecas'}],
+ plan:[['Llegada','Recoger el coche, check-in y paseo por la Playa del Duque al atardecer.','Playa del Duque'],['Teide','Teleférico del Teide por la mañana, reservando antes, y paseo entre lava en Las Cañadas.','Teleférico del Teide'],['San Valentín','Ballenas y delfines en barco por la mañana; por la noche, tour de estrellas en el Teide con cena.','Avistamiento de cetáceos Los Gigantes'],['Norte y vuelta','Acantilados de Los Gigantes o el casco de La Laguna de camino al aeropuerto.','San Cristóbal de La Laguna']]}};
 const NOTE={'MAD-AMS-13-16':'Comprando ida y vuelta juntas con Air Europa (07:00 ida, vuelta 11:00 o 19:00) sale 174 € por persona, algo menos que por separado.'};
 const GO=[10,11,12,13],BACK=[15,16,17,18];
 const vac=(g,b)=>{let n=0;for(let d=g;d<=b;d++)if(d!==13&&d!==14)n++;return n};
@@ -419,7 +471,20 @@ function row(x,i){
   </div></details>`;
 }
 function wk(x){let s='';for(let d=10;d<=18;d++){const inn=d>=x.g&&d<=x.b,v=inn&&d!==13&&d!==14&&!(x.ev&&d===x.g);s+=`<i class="${d===14?'h':v?'v':inn?'on':''}"></i>`}return `<div class="wk">${s}</div>`}
+function renderCan(){
+  const c=st.can||'LPA',I=CAN[c];
+  document.querySelectorAll('#cantabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
+  const L=all('MAD').filter(x=>x.d===c),seen=new Set(),top=[];
+  for(const x of [...L].sort((a,b)=>a.fl-b.fl)){const k=x.g+'-'+x.b;if(seen.has(k))continue;seen.add(k);top.push(x);if(top.length>=4)break}
+  const H0=I.hotels[0],cheapH=Math.min(...I.hotels.map(h=>h.t));
+  $('canbody').innerHTML=`
+  <div class="box"><h3>${esc(I.t)}: ${esc(I.sub)}</h3><ul>${I.why.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><div class="zone"><b>Dónde dormir:</b> ${esc(I.zona)}</div></div>
+  <div class="box"><h3>Vuelos desde Madrid, ida y vuelta para los dos</h3><div class="fx">${top.map(x=>{const [u1]=fly(x.bo.air,'MAD',x.bo.ap,x.g),[u2]=fly(x.br.air,x.br.ap,'MAD',x.b);return `<div class="fo"><span class="d">${WD[x.g]} ${x.g} → ${WD[x.b]} ${x.b} feb</span><span class="p">${x.fl} €</span><span class="s">${x.days} días allí · ${x.v} días de vacaciones · ida ${esc(x.bo.dep)} ${esc(x.bo.air)} a ${esc(x.bo.ap)}${x.ev?(hr(x.bo.dep)>=20?' (sale por la noche)':' (sale por la tarde)'):''} · vuelta ${esc(x.br.dep)} desde ${esc(x.br.ap)}</span><span class="lk"><a href="${u1}" target="_blank" rel="noopener">Reservar ida →</a><a href="${u2}" target="_blank" rel="noopener">Reservar vuelta →</a></span></div>`}).join('')}</div><p class="tip">Precios por persona × 2, consultados el 18 dic. En la lista de abajo están todas las fechas.</p></div>
+  <div class="box full"><h3>Hoteles que merecen la pena · 4 noches, del 13 al 17 de febrero</h3><div class="htl">${I.hotels.map(o=>`<div class="ht"><span class="k">${esc(o.k)}</span><b>${esc(o.n)}</b><span class="m">${esc(o.z)}</span><span class="m">Nota ${o.s} en Booking (${o.r} opiniones) · ${esc(o.x)}</span><span class="pz">${o.t} € <small>la habitación, 4 noches</small></span><a class="bt" href="${bk(o.u,13,17)}" target="_blank" rel="noopener">Ver y reservar →</a></div>`).join('')}</div></div>
+  <div class="box full"><h3>Plan para 4 días</h3><div class="plan">${I.plan.map((p,i)=>`<div class="dy"><b>Día ${i+1} · ${esc(p[0])}</b>${esc(p[1])}<br><a href="${gm(p[2])}" target="_blank" rel="noopener">Ver en el mapa</a></div>`).join('')}</div><p class="tip"><b>Imprescindible:</b> alquilad coche en el aeropuerto. Sin coche no se llega bien a la montaña ni a los pueblos.</p></div>`;
+}
 function render(){
+  renderCan();
   const allO=all(st.o);
   // 1 origen
   $('orig').innerHTML=Object.entries(ORIG).map(([c,n])=>{const L=all(c),ds=new Set(L.map(x=>x.d)).size,mn=L.length?Math.min(...L.map(x=>x.tot)):0;
@@ -453,6 +518,7 @@ function render(){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest?.('.pin,.org'))e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 document.addEventListener('click',e=>{
+  const cb=e.target.closest('#cantabs button');if(cb){st.can=cb.dataset.c;render();return}
   const c=e.target.closest('[data-k]');
   if(c){st[c.dataset.k]=c.dataset.v;render();if(c.closest('#map')||c.dataset.k==='d')$('count').scrollIntoView({behavior:'smooth'})}
   else if(e.target.closest('#two')){st.two=!st.two;render()}

@@ -157,6 +157,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hc .score b.ab{background:#ff385c;border-radius:7px}
 .zone svg{flex:none;width:22px;height:22px;color:var(--sea);margin-top:1px}
 
+/* Todo junto */
+.sumg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.1fr);gap:14px;align-items:stretch}
+.scd{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:4px}
+.scd .k{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute)}
+.scd .k svg{width:18px;height:18px;color:var(--love)}
+.scd h3{font-size:20px;margin-top:4px}
+.scd p{font-size:15px;color:var(--mute)}
+.scd .pz{margin-top:auto;padding-top:10px;font:800 24px/1 var(--display);font-variant-numeric:tabular-nums}
+.scd a.ch{font-size:14px;font-weight:700;color:var(--sea);text-decoration:none;margin-top:6px}
+.scd.tot{background:var(--ink);color:var(--bg)}
+.scd.tot .k,.scd.tot p{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.scd.tot .big{font:800 46px/1 var(--display);font-stretch:85%;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.scd.tot .btn{margin-top:12px}
+.scd.tot .btn.wa{background:#1f9d55;margin-top:8px}
+@media (max-width:900px){.sumg{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.sumg{grid-template-columns:1fr}}
+
 /* Plan */
 .plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:d}
 .day{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:6px;position:relative}
@@ -304,7 +321,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
  <div class="wrap">
   <a class="brand" href="#viaje" aria-label="Nuestro 14, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#d92b58"/><path fill="#fff" d="M16 24s-7-4.3-8.6-8.5C6.3 12.4 8.2 9 11.3 9c1.9 0 3.2 1 3.8 2.2h1.8C17.5 10 18.8 9 20.7 9c3.1 0 5 3.4 3.9 6.5C23 19.7 16 24 16 24z"/></svg>Nuestro 14</a>
   <nav class="nav" aria-label="Secciones">
-   <a href="#viaje">El viaje</a><a href="#fechas">Fechas</a><a href="#hotel">Hotel</a><a href="#plan">Plan</a><a href="#ahorro">Ahorrar</a><a href="#otros">Otros destinos</a>
+   <a href="#viaje">El viaje</a><a href="#fechas">Vuelos</a><a href="#hotel">Dónde dormir</a><a href="#resumen">Todo junto</a><a href="#plan">Plan</a><a href="#ahorro">Ahorrar</a><a href="#otros">Otros destinos</a>
   </nav>
   <button class="iconbtn" id="theme" aria-label="Cambiar entre modo claro y oscuro"><svg><use href="#i-moon"/></svg></button>
   <button class="iconbtn" id="sharetop" aria-label="Compartir este viaje"><svg><use href="#i-share"/></svg></button>
@@ -335,18 +352,25 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 </section>
 
 <section class="sec wrap" id="fechas" aria-labelledby="h-f">
- <div class="sh"><div><h2 id="h-f"><span class="stepn">2</span>Elige las fechas</h2><p>Todas incluyen el 14. Ninguna gasta más de 4 días de vacaciones y siempre volvéis a Madrid ese mismo día. El precio es el total para los dos: vuelos y hotel.</p></div>
+ <div class="sh"><div><h2 id="h-f"><span class="stepn">2</span>Elige el vuelo</h2><p>Primero solo los vuelos, ida y vuelta para los dos, del más barato al más caro. Todos incluyen el 14, gastan como mucho 4 días de vacaciones y vuelven a Madrid el mismo día.</p></div>
   <div class="seg" id="fsort" role="group" aria-label="Ordenar fechas"></div></div>
  <div class="rail" id="rail"></div>
  <div class="legend"><span><i style="background:var(--sea-soft);box-shadow:inset 0 0 0 1px var(--sea)"></i>Días allí</span><span><i style="background:var(--sun-soft);box-shadow:inset 0 -3px 0 var(--sun)"></i>Día de vacaciones</span><span><i style="background:var(--love)"></i>14 de febrero</span></div>
+ <p style="margin-top:14px"><a class="btn" href="#hotel" data-go="hotel"><svg><use href="#i-bed"/></svg>Ver dónde dormir esas noches</a></p>
 </section>
 
 <section class="sec wrap" id="hotel" aria-labelledby="h-h">
- <div class="sh"><div><h2 id="h-h"><span class="stepn">3</span>Elige el hotel</h2><p id="hsub"></p></div></div>
- <div class="seg" id="hfil" role="group" aria-label="Tipo de alojamiento" style="margin-bottom:14px"></div>
+ <div class="sh"><div><h2 id="h-h"><span class="stepn">3</span>Elige dónde dormir</h2><p id="hsub"></p></div></div>
+ <div class="seg" id="hfil" role="group" aria-label="Tipo de alojamiento" style="margin-bottom:10px"></div>
+ <div class="seg" id="hsort" role="group" aria-label="Ordenar alojamientos" style="margin-bottom:14px"></div>
  <div class="zone" id="zone"></div>
  <div class="zone carn"><svg><use href="#i-cal"/></svg><span><b>¿Y el Carnaval?</b> Vuestras fechas caen antes de lo más fuerte. En Tenerife, el carnaval de calle de Santa Cruz es del 19 al 28 de febrero. En Gran Canaria, el de Las Palmas sigue hasta el 28 de febrero y el de Maspalomas es en marzo. Por eso los precios del sur no se disparan. Si queréis ver ambiente, en Las Palmas habrá fiesta esos días. Aun así, reservad pronto.</span></div>
  <div class="hgrid" id="hgrid"></div>
+</section>
+
+<section class="sec wrap" id="resumen" aria-labelledby="h-r">
+ <div class="sh"><div><h2 id="h-r"><span class="stepn">4</span>Todo junto</h2><p>Vuestro viaje completo con lo que habéis elegido arriba. Si cambiáis el vuelo o el alojamiento, esto se actualiza solo.</p></div></div>
+ <div class="sumg" id="sum"></div>
 </section>
 
 <section class="sec wrap" id="plan" aria-labelledby="h-p">
@@ -404,12 +428,12 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 </main>
 <footer><p>Hecho con cariño para el 14 de febrero de 2027.</p></footer>
 
-<div class="dock" id="dock" aria-live="polite"><div class="wrap"><div class="t" id="dockt"></div><button class="btn" id="book" style="white-space:nowrap"><svg><use href="#i-heart"/></svg>Reservar<span class="lg">&nbsp;el viaje</span></button></div></div>
+<div class="dock" id="dock" aria-live="polite"><div class="wrap"><div class="t" id="dockt"></div><button class="btn" id="book" style="white-space:nowrap"><svg><use href="#i-heart"/></svg><span>Reservar<span class="lg"> el viaje</span></span></button></div></div>
 <nav class="tabbar" aria-label="Secciones">
  <a href="#viaje"><svg><use href="#i-heart"/></svg>Viaje</a>
- <a href="#fechas"><svg><use href="#i-cal"/></svg>Fechas</a>
- <a href="#hotel"><svg><use href="#i-bed"/></svg>Hotel</a>
- <a href="#plan"><svg><use href="#i-map"/></svg>Plan</a>
+ <a href="#fechas"><svg><use href="#i-plane"/></svg>Vuelos</a>
+ <a href="#hotel"><svg><use href="#i-bed"/></svg>Dormir</a>
+ <a href="#resumen"><svg><use href="#i-heart"/></svg>Todo</a>
  <a href="#otros"><svg><use href="#i-globe"/></svg>Otros</a>
 </nav>
 
@@ -611,10 +635,10 @@ function combos(c){
 }
 function cur(c=st.isl){
   const L=combos(c);let x=L.find(y=>y.k===st.sel[c]);
-  if(!x){x=[...L].sort((a,b)=>a.T-b.T)[0];st.sel[c]=x.k}
+  if(!x){x=[...L].sort((a,b)=>a.fl-b.fl)[0];st.sel[c]=x.k}
   return x;
 }
-const FS={p:['Más barato',(a,b)=>a.T-b.T],d:['Más días allí',(a,b)=>b.days-a.days||a.T-b.T],v:['Menos vacaciones',(a,b)=>a.v-b.v||a.T-b.T],f:['Por fecha',(a,b)=>a.g-b.g||a.b-b.b]};
+const FS={p:['Más barato',(a,b)=>a.fl-b.fl],d:['Más días allí',(a,b)=>b.days-a.days||a.fl-b.fl],v:['Menos vacaciones',(a,b)=>a.v-b.v||a.fl-b.fl],f:['Por fecha',(a,b)=>a.g-b.g||a.b-b.b]};
 
 function week(x){let s='';for(let d=10;d<=18;d++){const inn=d>=x.g&&d<=x.b,v=inn&&d!==13&&d!==14&&!(x.ev&&d===x.g);s+=`<span class="${d===14?'h':v?'in vac':inn?'in':''}">${WD[d]}<b>${d}</b></span>`}return `<div class="week" aria-hidden="true">${s}</div>`}
 
@@ -646,24 +670,37 @@ function renderTrip(){
   const best=ISL.map(k=>{const L=combos(k);return {k,T:Math.min(...L.map(y=>y.T)),F:Math.min(...L.map(y=>y.fl))}});
   const mT=Math.min(...best.map(b=>b.T)),mF=Math.min(...best.map(b=>b.F));
   $('cmp').innerHTML=best.map(b=>`<button class="cmpc" data-isl="${b.k}" aria-pressed="${b.k===c}"><div class="img">${art(b.k,1)}<span class="sel">Elegida</span></div><div class="bd"><h3>${esc(CAN[b.k].t)}</h3><dl>
-    <dt>Viaje con hotel</dt><dd class="${b.T===mT?'win':''}">desde ${eur(b.T)}</dd>
-    <dt>Solo vuelos</dt><dd class="${b.F===mF?'win':''}">desde ${eur(b.F)}</dd>
+    <dt>Vuelos</dt><dd class="${b.F===mF?'win':''}">desde ${eur(b.F)}</dd>
+    <dt>Con alojamiento</dt><dd class="${b.T===mT?'win':''}">desde ${eur(b.T)}</dd>
     <dt>Temperatura</dt><dd>${esc(WX[b.k].t)}</dd>
     <dt>Lo mejor</dt><dd>${esc(WX[b.k].best)}</dd>
     <dt>Aeropuerto</dt><dd>${esc(WX[b.k].ap)}</dd></dl></div></button>`).join('');
 
   // Fechas
   $('fsort').innerHTML=Object.entries(FS).map(([k,v])=>`<button data-fs="${k}" aria-pressed="${st.fs===k}">${v[0]}</button>`).join('');
-  const L=combos(c).sort(FS[st.fs][1]),minT=Math.min(...L.map(y=>y.T)),maxD=Math.max(...L.map(y=>y.days));
-  $('rail').innerHTML=L.map(y=>{const bs=[];if(y.T===minT)bs.push('<span class="badge love">El más barato</span>');if(y.days===maxD&&y.T!==minT)bs.push('<span class="badge">Más días allí</span>');if(y.dawn)bs.push('<span class="badge sun">De madrugada</span>');
-    return `<button class="dc" data-sel="${y.k}" aria-pressed="${y.k===x.k}" aria-label="${WD[y.g]} ${y.g} a ${WD[y.b]} ${y.b} de febrero, ${eur(y.T)} los dos"><div style="display:flex;gap:6px;flex-wrap:wrap;min-height:22px">${bs.join('')}</div><div class="when">${WD[y.g]} ${y.g} a ${WD[y.b]} ${y.b} ${MES}</div>${week(y)}<div class="ln">${y.days} días allí, ${y.n} noches<br>${y.v} día${y.v>1?'s':''} de vacaciones<br>Ida ${esc(y.bo.dep)}, vuelta ${esc(y.br.dep)}</div><div class="pz">${eur(y.T)} <small>los dos</small></div></button>`}).join('');
+  const L=combos(c).sort(FS[st.fs][1]),minF=Math.min(...L.map(y=>y.fl)),maxD=Math.max(...L.map(y=>y.days));
+  $('rail').innerHTML=L.map(y=>{const bs=[];if(y.fl===minF)bs.push('<span class="badge love">El más barato</span>');if(y.days===maxD&&y.fl!==minF)bs.push('<span class="badge">Más días allí</span>');if(y.dawn)bs.push('<span class="badge sun">De madrugada</span>');
+    return `<button class="dc" data-sel="${y.k}" aria-pressed="${y.k===x.k}" aria-label="Vuelos del ${WD[y.g]} ${y.g} al ${WD[y.b]} ${y.b} de febrero, ${eur(y.fl)} los dos"><div style="display:flex;gap:6px;flex-wrap:wrap;min-height:22px">${bs.join('')}</div><div class="when">${WD[y.g]} ${y.g} a ${WD[y.b]} ${y.b} ${MES}</div>${week(y)}<div class="ln"><b>Ida</b> ${esc(y.bo.dep)} con ${esc(y.bo.air)} a ${esc(y.bo.ap)}<br><b>Vuelta</b> ${esc(y.br.dep)}, en Madrid a las ${esc(y.br.arr)}<br>${y.days} días allí, ${y.v} de vacaciones</div><div class="pz">${eur(y.fl)} <small>vuelos, los dos</small></div></button>`}).join('');
 
   // Hotel
-  $('hsub').textContent=`Precio de ${x.n} noches (del ${x.g} al ${x.b} de febrero) para los dos. Comparado en Booking, Airbnb, Trivago y las webs de los hoteles el 18 de diciembre. Para otras fechas se calcula por noche, así que confirmad el precio al reservar.`;
+  $('hsub').textContent=`Para vuestro vuelo del ${WD[x.g]} ${x.g} al ${WD[x.b]} ${x.b} de febrero: ${x.n} noches para los dos. Comparado en Booking, Airbnb, Trivago y las webs de los hoteles el 18 de diciembre. Para otras fechas se calcula por noche, así que confirmad el precio al reservar.`;
   $('zone').innerHTML=`<svg><use href="#i-pin"/></svg><span><b>Dónde dormir.</b> ${esc(I.zona)}</span>`;
-  st.hf=st.hf||'all';
+  st.hf=st.hf||'all';st.hs=st.hs||'p';
   $('hfil').innerHTML=[['all','Todo'],['hotel','Hoteles'],['apt','Airbnb']].map(([k,l])=>`<button data-hf="${k}" aria-pressed="${st.hf===k}">${l}</button>`).join('');
-  $('hgrid').innerHTML=I.hotels.map((o,i)=>{if(st.hf==='hotel'&&o.apt||st.hf==='apt'&&!o.apt)return '';const on=i===(st.h[c]||0),p=Math.round(o.t/4*x.n);return `<article class="hc" data-on="${on}"><div class="img">${art(c,i+1)}<span class="score">${o.apt?`<b class="ab">★ ${o.s}</b>`:`<b>${o.s}</b>`}${o.r} opiniones</span></div><div class="bd"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge${o.src==='Web del hotel'?' love':o.apt?' sun':''}">${esc(o.k)}</span></div><h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div><div class="z">${esc(o.x)}</div><div class="pz">${eur(p)} <small>${x.n} noches en ${esc(o.src)}</small></div>${o.cmp?`<div class="z">${esc(o.cmp)}</div>`:''}<div class="act">${on?'<span class="btn sm ghost" aria-disabled="true">Elegido</span>':`<button class="btn sm" data-h="${i}">Elegir este</button>`}<a class="btn sm ghost" href="${hurl(o,x.g,x.b)}" target="_blank" rel="noopener">${hbtn(o)}</a>${o.web&&o.src!=='Web del hotel'?`<a class="btn sm ghost" href="${o.web}" target="_blank" rel="noopener">Web oficial</a>`:''}</div></div></article>`}).join('');
+  $('hsort').innerHTML=[['p','Más barato'],['n','Mejor nota'],['r','Mis recomendados']].map(([k,l])=>`<button data-hs="${k}" aria-pressed="${st.hs===k}">${l}</button>`).join('');
+  const nota=o=>parseFloat(o.s.replace(',','.'))*(o.apt?2:1);
+  const HL=I.hotels.map((o,i)=>({o,i,p:Math.round(o.t/4*x.n)})).filter(({o})=>!(st.hf==='hotel'&&o.apt||st.hf==='apt'&&!o.apt));
+  if(st.hs==='p')HL.sort((a,b)=>a.p-b.p);else if(st.hs==='n')HL.sort((a,b)=>nota(b.o)-nota(a.o)||a.p-b.p);
+  const minP=Math.min(...HL.map(h=>h.p));
+  $('hgrid').innerHTML=HL.map(({o,i,p})=>{const on=i===(st.h[c]||0);return `<article class="hc" data-on="${on}"><div class="img">${art(c,i+1)}<span class="score">${o.apt?`<b class="ab">★ ${o.s}</b>`:`<b>${o.s}</b>`}${o.r} opiniones</span></div><div class="bd"><div style="display:flex;gap:6px;flex-wrap:wrap">${p===minP?'<span class="badge love">El más barato</span>':''}<span class="badge${o.src==='Web del hotel'?' love':o.apt?' sun':''}">${esc(o.k)}</span></div><h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div><div class="z">${esc(o.x)}</div><div class="pz">${eur(p)} <small>${x.n} noches en ${esc(o.src)}</small></div><div class="z"><b>Con el vuelo: ${eur(x.fl+p)}</b> los dos</div>${o.cmp?`<div class="z">${esc(o.cmp)}</div>`:''}<div class="act">${on?'<span class="btn sm ghost" aria-disabled="true">Elegido</span>':`<button class="btn sm" data-h="${i}">Elegir este</button>`}<a class="btn sm ghost" href="${hurl(o,x.g,x.b)}" target="_blank" rel="noopener">${hbtn(o)}</a>${o.web&&o.src!=='Web del hotel'?`<a class="btn sm ghost" href="${o.web}" target="_blank" rel="noopener">Web oficial</a>`:''}</div></div></article>`}).join('');
+
+  // Todo junto
+  const [u1]=fly(x.bo.air,'MAD',x.bo.ap,x.g),[u2]=fly(x.br.air,x.br.ap,'MAD',x.b);
+  $('sum').innerHTML=`
+   <div class="scd"><span class="k"><svg><use href="#i-plane"/></svg>Vuelo de ida</span><h3>${WD[x.g]} ${x.g} ${MES}, ${esc(x.bo.dep)}</h3><p>${esc(x.bo.air)}, de Madrid a ${esc(x.bo.ap)}. Llegáis a las ${esc(arrTxt(x.bo.arr))}</p><div class="pz">${eur(x.bo.p*2)}</div><a class="ch" href="${u1}" target="_blank" rel="noopener">Buscar este vuelo</a><a class="ch" href="#fechas" data-go="fechas">Cambiar vuelo</a></div>
+   <div class="scd"><span class="k"><svg><use href="#i-plane"/></svg>Vuelo de vuelta</span><h3>${WD[x.b]} ${x.b} ${MES}, ${esc(x.br.dep)}</h3><p>${esc(x.br.air)}, de ${esc(x.br.ap)} a Madrid. Llegáis a las ${esc(x.br.arr)}</p><div class="pz">${eur(x.br.p*2)}</div><a class="ch" href="${u2}" target="_blank" rel="noopener">Buscar este vuelo</a></div>
+   <div class="scd"><span class="k"><svg><use href="#i-bed"/></svg>Dónde dormís</span><h3>${esc(ht.n)}</h3><p>${x.n} noches en ${esc(ht.z)}. ${esc(ht.x)}</p><div class="pz">${eur(x.hc)}</div><a class="ch" href="${hurl(ht,x.g,x.b)}" target="_blank" rel="noopener">${hbtn(ht)}</a><a class="ch" href="#hotel" data-go="hotel">Cambiar alojamiento</a></div>
+   <div class="scd tot"><span class="k">Total para los dos</span><div class="big">${eur(x.T)}</div><p>Vuelos ${eur(x.fl)} + alojamiento ${eur(x.hc)}. Sin contar el coche de alquiler.</p><p>${x.days} días enteros allí y ${x.v} día${x.v>1?'s':''} de vacaciones.</p><button class="btn" data-book><svg><use href="#i-heart"/></svg>Reservar el viaje</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(shareText())}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enviar por WhatsApp</a></div>`;
 
   // Plan
   $('days').innerHTML=I.plan.map((p,i)=>`<div class="day"><span class="dn">Día ${i+1}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><a href="${gm(p[2])}" target="_blank" rel="noopener">Ver ${esc(p[2])} en el mapa</a></div>`).join('');
@@ -751,11 +788,12 @@ theme();
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a,g[role=button]');if(!t)return;
   if(t.dataset.isl){if(st.isl!==t.dataset.isl){st.isl=t.dataset.isl;render();toast(`Has elegido ${CAN[st.isl].t}`)}return}
-  if(t.dataset.go){$(t.dataset.go).scrollIntoView();return}
-  if(t.dataset.sel){st.sel[st.isl]=t.dataset.sel;render();toast(`Fechas cambiadas: ${eur(cur().T)} los dos`);return}
+  if(t.dataset.go){e.preventDefault();$(t.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+  if(t.dataset.sel){st.sel[st.isl]=t.dataset.sel;render();toast(`Vuelo elegido: ${eur(cur().fl)} los dos. Ahora elige dónde dormir`);return}
+  if(t.dataset.hs){st.hs=t.dataset.hs;render();return}
   if(t.dataset.hf){st.hf=t.dataset.hf;render();return}
   if(t.dataset.fs){st.fs=t.dataset.fs;render();return}
-  if(t.dataset.h!==undefined&&t.matches('[data-h]')){st.h[st.isl]=+t.dataset.h;render();toast(`Hotel cambiado: ${eur(cur().T)} los dos`);return}
+  if(t.dataset.h!==undefined&&t.matches('[data-h]')){st.h[st.isl]=+t.dataset.h;render();toast(`Alojamiento elegido. Todo junto: ${eur(cur().T)} los dos`);return}
   if('book' in t.dataset||t.id==='book'){openSheet();return}
   if('close' in t.dataset){$('sheet').close();return}
   if('copy' in t.dataset){navigator.clipboard.writeText(shareURL()).then(()=>toast('Enlace copiado'),()=>toast('No se pudo copiar el enlace'));return}
@@ -778,7 +816,7 @@ new IntersectionObserver(([en])=>dock.classList.toggle('on',!en.isIntersecting&&
 addEventListener('scroll',()=>$('top').classList.toggle('sc',scrollY>8),{passive:true});
 const links=[...document.querySelectorAll('.nav a,.tabbar a')];
 const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const id=en.target.id;links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id))}},{rootMargin:'-45% 0px -50% 0px'});
-['viaje','fechas','hotel','plan','ahorro','otros'].forEach(id=>io.observe($(id)));
+['viaje','fechas','hotel','resumen','plan','ahorro','otros'].forEach(id=>io.observe($(id)));
 document.querySelectorAll('.nav a,.tabbar a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.getAttribute('href').slice(1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
 
 render();

@@ -420,7 +420,8 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 </section>
 
 <section class="sec wrap" id="fechas" aria-labelledby="h-f">
- <div class="sh"><div><h2 id="h-f"><span class="stepn">2</span>Elige el vuelo</h2><p>Todas las idas y todas las vueltas por separado, de la más barata a la más cara. Elige primero la ida y luego la vuelta: las vueltas que no cuadran con tus vacaciones salen apagadas.</p></div></div>
+ <div class="sh"><div><h2 id="h-f"><span class="stepn">2</span>Elige el vuelo</h2><p>Todas las idas y todas las vueltas por separado, de la más barata a la más cara. Por defecto se usan tus 4 días de vacaciones, con vuelta como tarde el jueves 18. Elige primero la ida y luego la vuelta: las que no cuadran salen apagadas.</p></div></div>
+ <div class="seg" id="vdsel" role="group" aria-label="Días de vacaciones" style="margin-bottom:14px"></div>
  <div class="fx2">
   <div class="fcol"><h3 class="lh"><svg><use href="#i-plane"/></svg><span>Ida: Madrid a <span id="oname"></span></span></h3><div class="seg" id="odays" role="group" aria-label="Día de ida"></div><div class="flist" id="olist"></div></div>
   <div class="fcol"><h3 class="lh"><svg><use href="#i-plane" transform="rotate(180 12 12)"/></svg>Vuelta a Madrid</h3><div class="seg" id="rdays" role="group" aria-label="Día de vuelta"></div><div class="flist" id="rlist"></div></div>
@@ -633,7 +634,7 @@ const vac=(g,b)=>{let n=0;for(let d=g;d<=b;d++)if(d!==13&&d!==14)n++;return n};
 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let st={o:'MAD',d:'all',v:'all',s:'p',two:true};
+let st={o:'MAD',d:'all',v:'4',s:'p',two:true,vd:4};
 try{Object.assign(st,JSON.parse(localStorage.getItem('vuelos14d')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('vuelos14d',JSON.stringify(st))}catch(e){}};
 const m=()=>st.two?2:1;
@@ -664,6 +665,7 @@ const XY={MAD: [267.5, 320.6], BCN: [349.5, 303.7], VLC: [313.2, 337.4], AGP: [2
 const LB={LON:[-10,4,'end'],AMS:[10,0,'start'],BRU:[10,12,'start'],PAR:[-10,4,'end'],PRG:[10,-2,'start'],VIE:[0,24,'middle'],ROM:[0,24,'middle'],OPO:[-10,4,'end'],TNG:[-12,14,'end'],RAK:[10,5,'start'],LPA:[10,8,'start'],TCI:[0,-13,'middle']};
 st.two=true;
 if(!st.v3){st.isl='TCI';st.h={...(st.h||{}),TCI:0};st.v3=1}
+if(!st.v4){st.fo={};st.fr={};st.sel={};st.vd=4;st.v='4';st.pd=18;st.v4=1}
 st.isl=st.isl||st.can||'LPA';st.sel=st.sel||{};st.h=st.h||{LPA:0,TCI:0};st.fs=st.fs||'p';st.done=st.done||{};
 const MES='feb';
 const D14=new Date('2027-02-14T00:00:00+01:00');
@@ -706,18 +708,18 @@ function build(c,o,r){const f=fit(o,r),n=r.d-o.d,ht=CAN[c].hotels[st.h[c]||0],hc
   return {d:c,g:o.d,b:r.d,bo:o.x,br:r.x,ev:f.ev,v:f.v,days:f.days,n,ht,hc,fl,T:fl+hc,oid:o.id,rid:r.id,k:`${o.d}-${r.d}-${o.x.dep}-${r.x.dep}`,dawn:hr(o.x.dep)>=22||hr(r.x.dep)<7}}
 const PC={};
 function pairs(c){const key=c+'|'+(st.h[c]||0);if(PC[key])return PC[key];const O=legsO(c),R=legsR(c),L=[];for(const o of O)for(const r of R)if(fit(o,r).ok)L.push(build(c,o,r));return PC[key]=L}
-function combos(c){return pairs(c)}
+function combos(c){const L=pairs(c);let V=st.vd==='all'?L:L.filter(p=>p.v===st.vd);if(st.vd===4){const E=V.filter(p=>p.b===18);if(E.length)V=E}return V.length?V:L}
 st.fo=st.fo||{};st.fr=st.fr||{};st.od=st.od||{};st.rd=st.rd||{};
 function cur(c=st.isl){
   const O=legsO(c),R=legsR(c);let o=O.find(y=>y.id===st.fo[c]),r=R.find(y=>y.id===st.fr[c]);
   if(!o||!r||!fit(o,r).ok){
-    let L=pairs(c);if(!o&&!r&&st.sel[c]){const [g,b]=st.sel[c].split('-').map(Number);const M=L.filter(p=>p.g===g&&p.b===b);if(M.length)L=M}
-    if(o){const M=L.filter(p=>p.oid===o.id);if(M.length)L=M}
-    const best=[...L].sort((a,b)=>a.fl-b.fl)[0];o=O.find(y=>y.id===best.oid);r=R.find(y=>y.id===best.rid);st.fo[c]=o.id;st.fr[c]=r.id}
+    let L=combos(c);if(!o&&!r&&st.sel[c]){const [g,b]=st.sel[c].split('-').map(Number);const M=L.filter(p=>p.g===g&&p.b===b);if(M.length)L=M}
+    if(o){let M=L.filter(p=>p.oid===o.id);if(!M.length)M=pairs(c).filter(p=>p.oid===o.id);if(M.length)L=M}
+    const cf=p=>p.fl+(hr(p.br.arr)>=23?20:0)+(hr(p.br.dep)<7?20:0)+(hr(p.bo.dep)<7?20:0);const best=[...L].sort((a,b)=>cf(a)-cf(b)||hr(b.br.dep)-hr(a.br.dep))[0];o=O.find(y=>y.id===best.oid);r=R.find(y=>y.id===best.rid);st.fo[c]=o.id;st.fr[c]=r.id}
   st.sel[c]=o.d+'-'+r.d;return build(c,o,r);
 }
-function frow(kind,y,on,off,why,minP){
-  const tags=[];if(y.x.p===minP)tags.push('<span class="badge love">El más barato</span>');
+function frow(kind,y,on,off,why,minP,match){
+  const tags=[];if(match)tags.push(`<span class="badge">${st.vd} días de vacaciones</span>`);if(y.x.p===minP)tags.push('<span class="badge love">El más barato</span>');
   const h=hr(y.x.dep);if(h<7||h>=22)tags.push('<span class="badge sun">Madrugada</span>');else if(kind==='o'&&h>=17)tags.push('<span class="badge">Por la tarde</span>');
   const arr=kind==='o'?`llega ${arrTxt(y.x.arr)}`:`en Madrid ${y.x.arr}`;
   return `<button class="fr${off?' off':''}" data-f${kind}="${esc(y.id)}" aria-pressed="${on}"${off?` aria-disabled="true" title="${esc(why)}"`:''}><span class="dy">${WD[y.d]}<b>${y.d}</b></span><span class="tm">${esc(y.x.dep)}<span class="bg">${tags.join('')}</span></span><span class="pz">${eur(y.x.p*2)}<small>los dos</small></span><span class="al">${esc(y.x.air)}, ${esc(kind==='o'?'a '+y.x.ap:'desde '+y.x.ap)}, ${esc(arr)}${off?`. No cuadra: ${esc(why)}`:''}</span></button>`;
@@ -759,6 +761,7 @@ function renderTrip(){
     <dt>Aeropuerto</dt><dd>${esc(WX[b.k].ap)}</dd></dl></div></button>`).join('');
 
   // Vuelos
+  $('vdsel').innerHTML=[[4,'Usar mis 4 días (hasta el jue 18)'],[3,'3 días'],[2,'2 días'],['all','Me da igual']].map(([k,l])=>`<button data-vd="${k}" aria-pressed="${String(st.vd)===String(k)}">${l}</button>`).join('');
   {const O=legsO(c).sort((a,b)=>a.x.p-b.x.p||a.d-b.d),R=legsR(c).sort((a,b)=>a.x.p-b.x.p||a.d-b.d),oSel=O.find(y=>y.id===x.oid);
    $('oname').textContent=I.t;
    const od=st.od[c]||'all',rd=st.rd[c]||'all';
@@ -767,9 +770,9 @@ function renderTrip(){
    const Of=O.filter(y=>od==='all'||y.d===+od),Rf=R.filter(y=>rd==='all'||y.d===+rd);
    const minO=Math.min(...O.map(y=>y.x.p)),minR=Math.min(...R.filter(y=>fit(oSel,y).ok).map(y=>y.x.p));
    const lim=12,oAll=st.om,rAll=st.rm;
-   const rows=(L,kind,all)=>{const show=all?L:L.slice(0,lim);return show.map(y=>{if(kind==='o')return frow('o',y,y.id===x.oid,false,'',minO);const f=fit(oSel,y);return frow('r',y,y.id===x.rid,!f.ok,f.why,minR)}).join('')+(L.length>lim?`<button class="more" data-more="${kind}">${all?'Ver menos':`Ver las ${L.length} opciones`}</button>`:'')};
+   const rows=(L,kind,all)=>{const show=all?L:L.slice(0,lim);return show.map(y=>{if(kind==='o')return frow('o',y,y.id===x.oid,false,'',minO);const f=fit(oSel,y);return frow('r',y,y.id===x.rid,!f.ok,f.why,minR,f.ok&&st.vd!=='all'&&f.v===st.vd)}).join('')+(L.length>lim?`<button class="more" data-more="${kind}">${all?'Ver menos':`Ver las ${L.length} opciones`}</button>`:'')};
    $('olist').innerHTML=rows(Of,'o',oAll);
-   const Rs=[...Rf].sort((a,b)=>(fit(oSel,b).ok-fit(oSel,a).ok)||a.x.p-b.x.p||a.d-b.d);
+   const sc=y=>{const f=fit(oSel,y);return (f.ok?2:0)+(f.ok&&st.vd!=='all'&&f.v===st.vd?1:0)};const Rs=[...Rf].sort((a,b)=>sc(b)-sc(a)||a.x.p-b.x.p||a.d-b.d);
    $('rlist').innerHTML=rows(Rs,'r',rAll);
    $('fpick').innerHTML=`<div><div class="t">${eur(x.fl)}<small>ida y vuelta, los dos</small></div><p>Ida el ${WD[x.g]} ${x.g} a las ${esc(x.bo.dep)} y vuelta el ${WD[x.b]} ${x.b} a las ${esc(x.br.dep)}. ${x.days} días enteros allí y ${x.v} día${x.v>1?'s':''} de vacaciones.</p></div><a class="btn" href="#hotel" data-go="hotel"><svg><use href="#i-bed"/></svg>Ver dónde dormir</a><div class="wk2">${week(x)}</div>`;
   }
@@ -911,6 +914,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.rdd){st.rd[st.isl]=t.dataset.rdd;render();return}
   if(t.dataset.more){st[t.dataset.more==='o'?'om':'rm']=!st[t.dataset.more==='o'?'om':'rm'];render();return}
   if(t.dataset.pack!==undefined&&t.matches('[data-pack]')){const p=PACKS[+t.dataset.pack],c='TCI',hi=CAN[c].hotels.findIndex(h=>h.n===p.h);st.isl=c;st.fo[c]=PF.o;st.fr[c]=PF.r;st.h[c]=hi;render();toast(`Pack elegido: ${eur(cur().T)} los dos`);$('resumen').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+  if(t.dataset.vd){st.vd=t.dataset.vd==='all'?'all':+t.dataset.vd;st.fo[st.isl]=null;st.fr[st.isl]=null;st.sel[st.isl]=null;Object.keys(PC).forEach(k=>delete PC[k]);render();const x=cur();toast(`Vuelos del ${WD[x.g]} ${x.g} al ${WD[x.b]} ${x.b}: ${x.v} días de vacaciones`);return}
   if(t.dataset.pd){st.pd=+t.dataset.pd;render();return}
   if(t.dataset.hs){st.hs=t.dataset.hs;render();return}
   if(t.dataset.hf){st.hf=t.dataset.hf;render();return}

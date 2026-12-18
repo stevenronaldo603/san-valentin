@@ -157,6 +157,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hc .score b.ab{background:#ff385c;border-radius:7px}
 .zone svg{flex:none;width:22px;height:22px;color:var(--sea);margin-top:1px}
 
+/* Vuelos ida y vuelta */
+.fx2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fcol{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:12px}
+.lh{font-size:19px;display:flex;align-items:center;gap:8px}.lh svg{width:20px;height:20px;color:var(--love)}
+.flist{display:grid;gap:6px}
+.fr{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:62px 1fr auto;gap:2px 12px;align-items:center;padding:10px 12px;border-radius:12px;border:2px solid var(--line);transition:border-color .15s,background .15s}
+.fr:hover{border-color:var(--sea)}
+.fr:focus-visible{outline:3px solid var(--love);outline-offset:2px}
+.fr[aria-pressed=true]{border-color:var(--love);background:var(--love-soft)}
+.fr.off{opacity:.45;cursor:not-allowed}.fr.off:hover{border-color:var(--line)}
+.fr .dy{grid-row:span 2;text-align:center;background:var(--raise);border-radius:10px;padding:5px 0;font-size:12px;color:var(--mute);line-height:1.15}
+.fr .dy b{display:block;font:800 19px var(--display);color:var(--ink)}
+.fr .tm{font:700 17px var(--display);font-variant-numeric:tabular-nums}
+.fr .al{font-size:13.5px;color:var(--mute)}
+.fr .pz{grid-row:span 2;text-align:right;font:800 20px/1 var(--display);font-variant-numeric:tabular-nums}
+.fr .pz small{display:block;font:600 11.5px var(--body);color:var(--mute);margin-top:3px}
+.fr .bg{display:inline-flex;gap:4px;margin-left:6px;vertical-align:2px}
+.fr .bg .badge{font-size:11px;padding:1px 7px}
+.more{all:unset;cursor:pointer;font-weight:700;color:var(--sea);font-size:15px;padding:4px 2px}
+.fpick{margin-top:14px;background:var(--ink);color:var(--bg);border-radius:var(--r-md);padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center}
+.fpick .t{font:800 30px/1 var(--display);font-variant-numeric:tabular-nums}
+.fpick .t small{font:600 13px var(--body);opacity:.75;margin-left:4px}
+.fpick p{font-size:15px;opacity:.85}
+.fpick .week span{background:rgb(255 255 255/.08);color:rgb(255 255 255/.7)}.fpick .week span b{color:#fff}
+.fpick .week span.in{background:rgb(69 198 209/.25)}.fpick .week span.vac{background:rgb(255 178 63/.25)}
+.fpick .week span.h{background:var(--love)}
+.fpick .wk2{grid-column:1/-1}
+@media (max-width:900px){.fx2{grid-template-columns:1fr}}
+
 /* Todo junto */
 .sumg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.1fr);gap:14px;align-items:stretch}
 .scd{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:4px}
@@ -352,11 +381,13 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 </section>
 
 <section class="sec wrap" id="fechas" aria-labelledby="h-f">
- <div class="sh"><div><h2 id="h-f"><span class="stepn">2</span>Elige el vuelo</h2><p>Primero solo los vuelos, ida y vuelta para los dos, del más barato al más caro. Todos incluyen el 14, gastan como mucho 4 días de vacaciones y vuelven a Madrid el mismo día.</p></div>
-  <div class="seg" id="fsort" role="group" aria-label="Ordenar fechas"></div></div>
- <div class="rail" id="rail"></div>
+ <div class="sh"><div><h2 id="h-f"><span class="stepn">2</span>Elige el vuelo</h2><p>Todas las idas y todas las vueltas por separado, de la más barata a la más cara. Elige primero la ida y luego la vuelta: las vueltas que no cuadran con tus vacaciones salen apagadas.</p></div></div>
+ <div class="fx2">
+  <div class="fcol"><h3 class="lh"><svg><use href="#i-plane"/></svg><span>Ida: Madrid a <span id="oname"></span></span></h3><div class="seg" id="odays" role="group" aria-label="Día de ida"></div><div class="flist" id="olist"></div></div>
+  <div class="fcol"><h3 class="lh"><svg><use href="#i-plane" transform="rotate(180 12 12)"/></svg>Vuelta a Madrid</h3><div class="seg" id="rdays" role="group" aria-label="Día de vuelta"></div><div class="flist" id="rlist"></div></div>
+ </div>
+ <div class="fpick" id="fpick"></div>
  <div class="legend"><span><i style="background:var(--sea-soft);box-shadow:inset 0 0 0 1px var(--sea)"></i>Días allí</span><span><i style="background:var(--sun-soft);box-shadow:inset 0 -3px 0 var(--sun)"></i>Día de vacaciones</span><span><i style="background:var(--love)"></i>14 de febrero</span></div>
- <p style="margin-top:14px"><a class="btn" href="#hotel" data-go="hotel"><svg><use href="#i-bed"/></svg>Ver dónde dormir esas noches</a></p>
 </section>
 
 <section class="sec wrap" id="hotel" aria-labelledby="h-h">
@@ -382,7 +413,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 <section class="sec wrap" id="ahorro" aria-labelledby="h-a">
  <div class="sh"><div><h2 id="h-a">Cómo pagar menos</h2><p>Revisado el 18 de diciembre de 2026.</p></div></div>
  <div class="save">
-  <div class="tip no"><h3><svg><use href="#i-tag"/></svg>Códigos de descuento</h3><p>Ahora no hay ningún código oficial que sirva para estos vuelos. Los de las webs de cupones no están comprobados. VOLAMOSJUNTOS, de Iberia Express, solo vale para volar hasta el 31 de enero.</p></div>
+  <div class="tip no"><h3><svg><use href="#i-tag"/></svg>Código XMAS26 (H10 Hotels)</h3><p>En la web de H10 da hasta un 20 % de descuento y salida de la habitación a las 14:00. Hay que reservar antes del 6 de enero y vale para viajar hasta el 31 de diciembre de 2027. Si os registráis gratis en H10 Rewards, tenéis un 5 % más. Para los vuelos no hay ningún código oficial.</p></div>
   <div class="tip"><h3><svg><use href="#i-plane"/></svg>Club Express</h3><p>Haceos socios gratis de Iberia Express antes de comprar. Algunas ofertas son solo para socios y además sumáis Avios.</p></div>
   <div class="tip"><h3><svg><use href="#i-bed"/></svg>Booking Genius</h3><p>Con una cuenta gratis de Booking tenéis un 10 % de descuento en los hoteles que lo ofrecen.</p></div>
   <div class="tip"><h3><svg><use href="#i-cal"/></svg>Alerta de precio</h3><p>En Google Vuelos, activad «Seguir precios» para que os avise si el vuelo baja.</p></div>
@@ -551,11 +582,11 @@ const REC0=1;const REC=[['LPA','Dunas, sol y pueblos de montaña: lo que más le
 const CAN={
 LPA:{t:'Gran Canaria',sub:'Dunas, playas y pueblos de montaña',why:['Las dunas de Maspalomas, un pequeño desierto junto al mar','Mucho sol en el sur incluso en febrero','Pueblos preciosos en el interior: Tejeda y Artenara','Más variado: playa, montaña y ciudad en un día de coche'],
  zona:'Dormid en el sur, entre Maspalomas y Playa del Inglés: es la zona con más sol, tiene las dunas a un paseo y desde allí se llega en coche a todo. El aeropuerto está a unos 30 minutos.',
- hotels:[{k:'Más barato en su web',n:'Sholeo Lodges Maspalomas',z:'Maspalomas, a 500 m del centro',t:544,s:'8,8',r:'1.862',x:'Desayuno incluido',u:'es/sholeo-lodges-maspalomas',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hotel-sholeo-lodges-maspalomas-san-bartolom%C3%A9-de-tirajana?search=100-42831912;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 544 € en su web y unos 620 € en Booking'},{k:'Con media pensión',n:'BLUESEA Marieta & Spa (solo adultos)',z:'Playa del Inglés',t:722,s:'8,3',r:'2.124',x:'Desayuno y cena incluidos y spa',u:'es/bluesea-marieta-and-spa',src:'Booking'},{k:'Capricho, más barato en su web',n:'Hotel LIVVO Los Calderones',z:'Maspalomas, recomendado para adultos',t:717,s:'8,7',r:'1.147',x:'Desayuno incluido',u:'es/cooee-los-calderones-the',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-maspalomas-espa%C3%B1a?search=200-13637;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 717 € en su web y unos 930 € en Booking'},{k:'Airbnb con piscina',n:'Apartamento de diseño con piscina',z:'Playa del Inglés',t:617,s:'4,94',r:'33',x:'Apartamento entero',apt:'1421046005447812751',src:'Airbnb'},{k:'Airbnb, casa entera',n:'Casa Breeze Friendly',z:'Playa del Inglés, 2 dormitorios',t:540,s:'4,75',r:'103',x:'Apartamento entero',apt:'50123625',src:'Airbnb'},{k:'Lo más barato',n:'Pequeño Nido',z:'Maspalomas',t:370,s:'4,75',r:'28',x:'Suite con entrada independiente',apt:'1453879911320178018',src:'Airbnb'}],
+ hotels:[{k:'Más barato en su web',n:'Sholeo Lodges Maspalomas',z:'Maspalomas, a 500 m del centro',t:544,s:'8,8',r:'1.862',x:'Desayuno incluido',u:'es/sholeo-lodges-maspalomas',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hotel-sholeo-lodges-maspalomas-san-bartolom%C3%A9-de-tirajana?search=100-42831912;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 544 € en su web y unos 620 € en Booking'},{k:'Con media pensión',n:'BLUESEA Marieta & Spa (solo adultos)',z:'Playa del Inglés',t:722,s:'8,3',r:'2.124',x:'Desayuno y cena incluidos y spa',u:'es/bluesea-marieta-and-spa',src:'Booking'},{k:'Capricho, más barato en su web',n:'Hotel LIVVO Los Calderones',z:'Maspalomas, recomendado para adultos',t:717,s:'8,7',r:'1.147',x:'Desayuno incluido',u:'es/cooee-los-calderones-the',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-maspalomas-espa%C3%B1a?search=200-13637;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 717 € en su web y unos 930 € en Booking'},{k:'Todo incluido, el más rentable',n:'Mirador Maspalomas by Dunas',z:'Sonnenland, Maspalomas, a 10 min de la playa con bus gratis',t:725,s:'8,3',r:'13.000',x:'Todo incluido',src:'Web del hotel',web:'https://www.hotelesdunas.com/hotel-dunas-mirador-maspalomas/',cmp:'Del 13 al 17: 725 € en su web (antes 892 €)'},{k:'Solo adultos, en su web',n:'Maspalomas Villas by Dunas',z:'Maspalomas',t:1176,s:'9,2',r:'159',x:'Solo adultos, terraza privada. Desayuno incluido',src:'Web del hotel',web:'https://www.hotelesdunas.com/hotel-dunas-villas-maspalomas/',cmp:'Del 13 al 17: 1.176 € en su web (antes 1.304 €)'},{k:'Bungalow en su web',n:'Hotel LIVVO Dunagolf Suites',z:'Maspalomas, junto al campo de golf',t:861,s:'8,7',r:'2.100',x:'Bungalow con terraza. Desayuno incluido',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-maspalomas-espa%C3%B1a?search=200-13637;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 861 € en su web y unos 950 € en Logitravel'},{k:'Cerca de las dunas, en su web',n:'Gran Canaria Princess',z:'Playa del Inglés, a 10 min andando de la playa',t:780,s:'8,4',r:'12.000',x:'Desayuno incluido',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-maspalomas-espa%C3%B1a?search=200-13637;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 780 € en su web y unos 980 € en otras webs'},{k:'Capricho frente a las dunas',n:'Hotel Faro, a Lopesan Collection Hotel',z:'Maspalomas, frente a la playa y junto al faro',t:1620,s:'9,0',r:'6.000',x:'Hotel de 5 estrellas',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-maspalomas-espa%C3%B1a?search=200-13637;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 1.620 € en su web (antes 1.800 €)'},{k:'El hotel más barato',n:'Bungalows Vistaflor',z:'Maspalomas, a 900 m del centro',t:486,s:'7,9',r:'7.200',x:'Bungalow. Desayuno incluido',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-maspalomas-espa%C3%B1a?search=200-13637;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 486 € en su web y unos 585 € en Expedia'},{k:'Airbnb con piscina',n:'Apartamento de diseño con piscina',z:'Playa del Inglés',t:617,s:'4,94',r:'33',x:'Apartamento entero',apt:'1421046005447812751',src:'Airbnb'},{k:'Airbnb, casa entera',n:'Casa Breeze Friendly',z:'Playa del Inglés, 2 dormitorios',t:540,s:'4,75',r:'103',x:'Apartamento entero',apt:'50123625',src:'Airbnb'},{k:'Lo más barato',n:'Pequeño Nido',z:'Maspalomas',t:370,s:'4,75',r:'28',x:'Suite con entrada independiente',apt:'1453879911320178018',src:'Airbnb'}],
  plan:[['Llegada','Coche de alquiler en el aeropuerto, check-in y atardecer en las Dunas de Maspalomas y el Faro.','Dunas de Maspalomas'],['Montaña','Roque Nublo por la mañana (paseo fácil de 1 h), comida en Tejeda y miradores de Artenara.','Roque Nublo'],['San Valentín','Puerto de Mogán por la mañana, playa de Amadores y cena con vistas al mar en Meloneras.','Puerto de Mogán'],['Ciudad y vuelta','Casco antiguo de Vegueta y playa de Las Canteras de camino al aeropuerto.','Vegueta Las Palmas']]},
 TCI:{t:'Tenerife',sub:'El Teide, estrellas y acantilados',why:['El 14 entre estrellas: uno de los mejores cielos de Europa','Subir al Teide, el pico más alto de España','Uno de los mejores cielos de Europa para ver estrellas','Ver ballenas y delfines en barco','Acantilados de Los Gigantes y el pueblo de Masca'],
  zona:'Dormid en Costa Adeje, en el sur: es la zona con mejor clima y los mejores hoteles, y desde allí el Teide está a menos de una hora en coche. Si podéis, volad al aeropuerto Tenerife Sur (TFS), a 20 minutos. El Norte (TFN) está a casi una hora.',
- hotels:[{k:'Mi favorito: solo adultos',n:'MYND Adeje',z:'Callao Salvaje (Adeje), zona tranquila a 15 min en coche de Fañabé',t:706,s:'9,3',r:'4.800',x:'Desayuno incluido, piscina infinita en la azotea. Cancelación gratis hasta el 30 de enero',u:'es/mynd-adeje',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-costa-adeje-espa%C3%B1a?search=200-13522;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 706 € en su web y unos 785 € en Booking'},{k:'El hotel más barato',n:'Regency Torviscas Apartments and Suites',z:'Torviscas, Costa Adeje',t:567,s:'8,4',r:'2.900',x:'Apartamento con cocina, piscina y spa',src:'Logitravel',url:'https://www.trivago.es/es/srl/hoteles-costa-adeje-espa%C3%B1a?search=200-13522;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 567 € en Logitravel, vía Trivago'},{k:'Apartamento con vistas',n:'Costa Adeje Garden Aparthotel',z:'Costa Adeje',t:708,s:'9,3',r:'910',x:'Apartamento con cocina. Cancelación gratis hasta el 11 de febrero',u:'es/costa-adeje-garden',src:'Booking',cmp:'No vende en su propia web: el mejor precio es Booking'},{k:'Frente al mar',n:'Cleopatra Palace Hotel',z:'Playa de las Américas, en el Mare Nostrum Resort',t:826,s:'8,7',r:'13.000',x:'Hotel tranquilo pensado para parejas. Sin pagar por adelantado',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-costa-adeje-espa%C3%B1a?search=200-13522;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 826 € en su web, un 12 % menos que en otras webs'},{k:'Capricho: solo adultos',n:'Meliá Jardines del Teide',z:'Costa Adeje, en la Milla de Oro',t:1009,s:'8,7',r:'6.000',x:'Desayuno incluido. Reservando en su web os invitan a uno de sus restaurantes',src:'Web del hotel',web:'https://www.melia.com/es/hoteles/espana/tenerife/melia-jardines-del-teide',cmp:'Del 13 al 17: 1.009 € en melia.com y unos 1.180 € en Expedia'},{k:'En primera línea de playa',n:'H10 Gran Tinerfe',z:'Costa Adeje, junto a la playa de El Bobo',t:1070,s:'8,8',r:'14.000',x:'Solo adultos, desayuno incluido',src:'Web del hotel',web:'https://www.h10hotels.com/es/hoteles-tenerife/h10-gran-tinerfe',cmp:'Del 13 al 17: 1.070 € en h10hotels.com y unos 1.215 € en Expedia'},{k:'Con media pensión',n:'Hotel Riu Arecas (solo adultos)',z:'Costa Adeje, frente al mar',t:1154,s:'8,7',r:'696',x:'Desayuno y cena incluidos, piscina infinita',u:'es/riu-arecas',src:'Booking',web:'https://www.riu.com/es/hotel/espana/tenerife/hotel-riu-arecas/index.jsp',cmp:'Comparad también en riu.com: a veces tiene ofertas para socios'},{k:'Airbnb con vistas al mar',n:'Terraza con vistas al mar y piscina',z:'Playa Paraíso, Adeje',t:447,s:'4,74',r:'62',x:'Apartamento entero',apt:'1204154881185884749',src:'Airbnb'},{k:'Airbnb frente a la playa',n:'Costa Preciosa',z:'Costa Adeje, vistas a la playa',t:506,s:'4,71',r:'63',x:'Apartamento entero',apt:'27491273',src:'Airbnb'}],
+ hotels:[{k:'Mi favorito: solo adultos',n:'MYND Adeje',z:'Callao Salvaje (Adeje), zona tranquila a 15 min en coche de Fañabé',t:706,s:'9,3',r:'4.800',x:'Desayuno incluido, piscina infinita en la azotea. Cancelación gratis hasta el 30 de enero',u:'es/mynd-adeje',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-costa-adeje-espa%C3%B1a?search=200-13522;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 706 € en su web y unos 785 € en Booking'},{k:'El hotel más barato',n:'Regency Torviscas Apartments and Suites',z:'Torviscas, Costa Adeje',t:567,s:'8,4',r:'2.900',x:'Apartamento con cocina, piscina y spa',src:'Logitravel',url:'https://www.trivago.es/es/srl/hoteles-costa-adeje-espa%C3%B1a?search=200-13522;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 567 € en Logitravel, vía Trivago'},{k:'Apartamento con vistas',n:'Costa Adeje Garden Aparthotel',z:'Costa Adeje',t:708,s:'9,3',r:'910',x:'Apartamento con cocina. Cancelación gratis hasta el 11 de febrero',u:'es/costa-adeje-garden',src:'Booking',cmp:'No vende en su propia web: el mejor precio es Booking'},{k:'Frente al mar',n:'Cleopatra Palace Hotel',z:'Playa de las Américas, en el Mare Nostrum Resort',t:826,s:'8,7',r:'13.000',x:'Hotel tranquilo pensado para parejas. Sin pagar por adelantado',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-costa-adeje-espa%C3%B1a?search=200-13522;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 826 € en su web, un 12 % menos que en otras webs'},{k:'Capricho: solo adultos',n:'Meliá Jardines del Teide',z:'Costa Adeje, en la Milla de Oro',t:1009,s:'8,7',r:'6.000',x:'Desayuno incluido. Reservando en su web os invitan a uno de sus restaurantes',src:'Web del hotel',web:'https://www.melia.com/es/hoteles/espana/tenerife/melia-jardines-del-teide',cmp:'Del 13 al 17: 1.009 € en melia.com y unos 1.180 € en Expedia'},{k:'En primera línea de playa',n:'H10 Gran Tinerfe',z:'Costa Adeje, junto a la playa de El Bobo',t:1070,s:'8,8',r:'14.000',x:'Solo adultos, desayuno incluido',src:'Web del hotel',web:'https://www.h10hotels.com/es/hoteles-tenerife/h10-gran-tinerfe',cmp:'Del 13 al 17: 1.070 € en h10hotels.com y unos 1.215 € en Expedia. Con XMAS26, hasta un 20 % menos'},{k:'Con media pensión',n:'Hotel Riu Arecas (solo adultos)',z:'Costa Adeje, frente al mar',t:1154,s:'8,7',r:'696',x:'Desayuno y cena incluidos, piscina infinita',u:'es/riu-arecas',src:'Booking',web:'https://www.riu.com/es/hotel/espana/tenerife/hotel-riu-arecas/index.jsp',cmp:'Comparad también en riu.com: a veces tiene ofertas para socios'},{k:'Solo adultos, en su web',n:'AluaSoul Costa Adeje',z:'Costa Adeje, a 500 m de Puerto Colón y a 210 m de la playa',t:910,s:'8,3',r:'4.000',x:'Solo adultos (+16), renovado en 2024. Desayuno incluido',src:'Web del hotel',web:'https://www.hyattinclusivecollection.com/es/resorts-hotels/alua-hotels/tenerife/aluasoul-costa-adeje/',cmp:'Del 13 al 17: 910 € en su web (antes 1.068 €)'},{k:'Junto a la playa, en su web',n:'Flamingo Beach Mate',z:'Costa Adeje, a 160 m de la playa',t:908,s:'8,5',r:'2.900',x:'Desayuno incluido, piscina y spa',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-costa-adeje-espa%C3%B1a?search=200-13522;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 908 € en su web; en otras webs desde unos 865 € sin desayuno'},{k:'Todo incluido en su web',n:'Iberostar Waves Las Dalias',z:'Costa Adeje, a 10 min andando de la playa de El Bobo',t:1183,s:'9,0',r:'17.000',x:'Todo incluido. Para parejas y familias',src:'Web del hotel',web:'https://www.iberostar.com/es/hoteles/tenerife/iberostar-waves-las-dalias/',cmp:'Del 13 al 17: 1.183 € en iberostar.com y unos 1.325 € en Atrápalo'},{k:'Frente al mar, en su web',n:'Hyatt Ziva Jardín Tropical',z:'Costa Adeje, junto a Puerto Colón y las playas de La Pinta y El Bobo',t:1112,s:'9,1',r:'11.000',x:'Seis restaurantes. Confirmad el régimen al reservar',src:'Web del hotel',web:'https://www.hyattinclusivecollection.com/es/resorts-y-hoteles/dreams/espana/jardin-tropical-resort-spa/',cmp:'Del 13 al 17: 1.112 € en su web (antes 1.232 €)'},{k:'Con código XMAS26',n:'H10 Costa Adeje Palace',z:'Costa Adeje, a 160 m de la playa',t:1124,s:'8,3',r:'15.000',x:'Tres piscinas infinitas y spa. Tiene tarifa todo incluido',src:'Web del hotel',web:'https://www.h10hotels.com/es/hoteles-tenerife/h10-costa-adeje-palace',cmp:'Del 13 al 17: unos 1.124 € en h10hotels.com y 1.310 € en CHECK24. Con XMAS26, hasta un 20 % menos'},{k:'Apartamento junto al mar',n:'Hilton Vacation Club Sunset Harbour',z:'Costa Adeje, a 100 m de la playa',t:973,s:'8,9',r:'4.600',x:'Apartamento con cocina',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-costa-adeje-espa%C3%B1a?search=200-13522;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 973 € reservando directo con ellos'},{k:'Barato en su web',n:'Hovima Atlantis',z:'Costa Adeje, a 190 m de la playa',t:624,s:'7,9',r:'862',x:'Vistas al mar. Sin pagar por adelantado',src:'Web del hotel',url:'https://www.trivago.es/es/srl/hoteles-costa-adeje-espa%C3%B1a?search=200-13522;dr-20270213-20270217;drs-40',cmp:'Del 13 al 17: 624 € en su web'},{k:'Airbnb con vistas al mar',n:'Terraza con vistas al mar y piscina',z:'Playa Paraíso, Adeje',t:447,s:'4,74',r:'62',x:'Apartamento entero',apt:'1204154881185884749',src:'Airbnb'},{k:'Airbnb frente a la playa',n:'Costa Preciosa',z:'Costa Adeje, vistas a la playa',t:506,s:'4,71',r:'63',x:'Apartamento entero',apt:'27491273',src:'Airbnb'}],
  plan:[['Llegada','Recoged el coche en el aeropuerto Sur, check-in y paseo al atardecer por la Playa del Duque.','Playa del Duque'],['Mar y acantilados','Barco por la mañana para ver ballenas y delfines frente a Los Gigantes. Por la tarde, piscina o playa.','Acantilados de Los Gigantes'],['San Valentín en el Teide','Teleférico del Teide por la tarde (reservad antes), atardecer por encima de las nubes y cena con observación de estrellas en el parque nacional.','Teleférico del Teide'],['Norte y vuelta','Casco de La Laguna o el pueblo de Garachico, y vuelta al aeropuerto.','San Cristóbal de La Laguna']]}};
 const NOTE={'MAD-AMS-13-16':'Comprando ida y vuelta juntas con Air Europa (07:00 ida, vuelta 11:00 o 19:00) sale 174 € por persona, algo menos que por separado.'};
 const GO=[10,11,12,13],BACK=[15,16,17,18];
@@ -628,18 +659,30 @@ function art(d,v=0){
 /* Datos de cada isla */
 const WX={LPA:{t:'unos 23 °C',best:'Dunas, playa y pueblos de montaña',ap:'30 min del hotel'},TCI:{t:'unos 22 °C',best:'El Teide, estrellas y ballenas',ap:'TFS a 20 min, TFN a casi 1 h'}};
 const ISL=['TCI','LPA'];
-function combos(c){
-  const by={};
-  for(const x of all('MAD').filter(x=>x.d===c)){const k=x.g+'-'+x.b;if(!by[k]||x.fl<by[k].fl)by[k]=x}
-  return Object.values(by).map(x=>{const n=x.b-x.g,ht=CAN[c].hotels[st.h[c]||0],hc=Math.round(ht.t/4*n);return {...x,k:x.g+'-'+x.b,n,hc,ht,T:x.fl+hc,dawn:hr(x.bo.dep)>=22||hr(x.br.dep)<7}});
-}
+const fid=(d,x)=>d+'|'+x.dep+'|'+x.air;
+const legsO=c=>GO.flatMap(g=>(OUT.MAD?.[c]?.[g]||[]).map(x=>({d:g,x,id:fid(g,x)})));
+const legsR=c=>BACK.flatMap(b=>(RET[c]?.[b]||[]).filter(x=>!/\+1/.test(x.arr)).map(x=>({d:b,x,id:fid(b,x)})));
+function fit(o,r){const ev=hr(o.x.dep)>=17,v=vac(o.d,r.d)-(ev&&o.d!==13?1:0),days=(r.d-o.d-1)+(ev?0:1);return {ok:days>=3&&v<=4,v,days,ev,why:v>4?`gastarías ${v} días de vacaciones`:days<3?`solo tendrías ${days} días allí`:''}}
+function build(c,o,r){const f=fit(o,r),n=r.d-o.d,ht=CAN[c].hotels[st.h[c]||0],hc=Math.round(ht.t/4*n),fl=(o.x.p+r.x.p)*2;
+  return {d:c,g:o.d,b:r.d,bo:o.x,br:r.x,ev:f.ev,v:f.v,days:f.days,n,ht,hc,fl,T:fl+hc,oid:o.id,rid:r.id,k:`${o.d}-${r.d}-${o.x.dep}-${r.x.dep}`,dawn:hr(o.x.dep)>=22||hr(r.x.dep)<7}}
+const PC={};
+function pairs(c){const key=c+'|'+(st.h[c]||0);if(PC[key])return PC[key];const O=legsO(c),R=legsR(c),L=[];for(const o of O)for(const r of R)if(fit(o,r).ok)L.push(build(c,o,r));return PC[key]=L}
+function combos(c){return pairs(c)}
+st.fo=st.fo||{};st.fr=st.fr||{};st.od=st.od||{};st.rd=st.rd||{};
 function cur(c=st.isl){
-  const L=combos(c);let x=L.find(y=>y.k===st.sel[c]);
-  if(!x){x=[...L].sort((a,b)=>a.fl-b.fl)[0];st.sel[c]=x.k}
-  return x;
+  const O=legsO(c),R=legsR(c);let o=O.find(y=>y.id===st.fo[c]),r=R.find(y=>y.id===st.fr[c]);
+  if(!o||!r||!fit(o,r).ok){
+    let L=pairs(c);if(!o&&!r&&st.sel[c]){const [g,b]=st.sel[c].split('-').map(Number);const M=L.filter(p=>p.g===g&&p.b===b);if(M.length)L=M}
+    if(o){const M=L.filter(p=>p.oid===o.id);if(M.length)L=M}
+    const best=[...L].sort((a,b)=>a.fl-b.fl)[0];o=O.find(y=>y.id===best.oid);r=R.find(y=>y.id===best.rid);st.fo[c]=o.id;st.fr[c]=r.id}
+  st.sel[c]=o.d+'-'+r.d;return build(c,o,r);
 }
-const FS={p:['Más barato',(a,b)=>a.fl-b.fl],d:['Más días allí',(a,b)=>b.days-a.days||a.fl-b.fl],v:['Menos vacaciones',(a,b)=>a.v-b.v||a.fl-b.fl],f:['Por fecha',(a,b)=>a.g-b.g||a.b-b.b]};
-
+function frow(kind,y,on,off,why,minP){
+  const tags=[];if(y.x.p===minP)tags.push('<span class="badge love">El más barato</span>');
+  const h=hr(y.x.dep);if(h<7||h>=22)tags.push('<span class="badge sun">Madrugada</span>');else if(kind==='o'&&h>=17)tags.push('<span class="badge">Por la tarde</span>');
+  const arr=kind==='o'?`llega ${arrTxt(y.x.arr)}`:`en Madrid ${y.x.arr}`;
+  return `<button class="fr${off?' off':''}" data-f${kind}="${esc(y.id)}" aria-pressed="${on}"${off?` aria-disabled="true" title="${esc(why)}"`:''}><span class="dy">${WD[y.d]}<b>${y.d}</b></span><span class="tm">${esc(y.x.dep)}<span class="bg">${tags.join('')}</span></span><span class="pz">${eur(y.x.p*2)}<small>los dos</small></span><span class="al">${esc(y.x.air)}, ${esc(kind==='o'?'a '+y.x.ap:'desde '+y.x.ap)}, ${esc(arr)}${off?`. No cuadra: ${esc(why)}`:''}</span></button>`;
+}
 function week(x){let s='';for(let d=10;d<=18;d++){const inn=d>=x.g&&d<=x.b,v=inn&&d!==13&&d!==14&&!(x.ev&&d===x.g);s+=`<span class="${d===14?'h':v?'in vac':inn?'in':''}">${WD[d]}<b>${d}</b></span>`}return `<div class="week" aria-hidden="true">${s}</div>`}
 
 let lastT=null;
@@ -676,11 +719,21 @@ function renderTrip(){
     <dt>Lo mejor</dt><dd>${esc(WX[b.k].best)}</dd>
     <dt>Aeropuerto</dt><dd>${esc(WX[b.k].ap)}</dd></dl></div></button>`).join('');
 
-  // Fechas
-  $('fsort').innerHTML=Object.entries(FS).map(([k,v])=>`<button data-fs="${k}" aria-pressed="${st.fs===k}">${v[0]}</button>`).join('');
-  const L=combos(c).sort(FS[st.fs][1]),minF=Math.min(...L.map(y=>y.fl)),maxD=Math.max(...L.map(y=>y.days));
-  $('rail').innerHTML=L.map(y=>{const bs=[];if(y.fl===minF)bs.push('<span class="badge love">El más barato</span>');if(y.days===maxD&&y.fl!==minF)bs.push('<span class="badge">Más días allí</span>');if(y.dawn)bs.push('<span class="badge sun">De madrugada</span>');
-    return `<button class="dc" data-sel="${y.k}" aria-pressed="${y.k===x.k}" aria-label="Vuelos del ${WD[y.g]} ${y.g} al ${WD[y.b]} ${y.b} de febrero, ${eur(y.fl)} los dos"><div style="display:flex;gap:6px;flex-wrap:wrap;min-height:22px">${bs.join('')}</div><div class="when">${WD[y.g]} ${y.g} a ${WD[y.b]} ${y.b} ${MES}</div>${week(y)}<div class="ln"><b>Ida</b> ${esc(y.bo.dep)} con ${esc(y.bo.air)} a ${esc(y.bo.ap)}<br><b>Vuelta</b> ${esc(y.br.dep)}, en Madrid a las ${esc(y.br.arr)}<br>${y.days} días allí, ${y.v} de vacaciones</div><div class="pz">${eur(y.fl)} <small>vuelos, los dos</small></div></button>`}).join('');
+  // Vuelos
+  {const O=legsO(c).sort((a,b)=>a.x.p-b.x.p||a.d-b.d),R=legsR(c).sort((a,b)=>a.x.p-b.x.p||a.d-b.d),oSel=O.find(y=>y.id===x.oid);
+   $('oname').textContent=I.t;
+   const od=st.od[c]||'all',rd=st.rd[c]||'all';
+   $('odays').innerHTML=[['all','Todos'],...GO.map(d=>[String(d),`${WD[d]} ${d}`])].map(([k,l])=>`<button data-odd="${k}" aria-pressed="${String(od)===k}">${l}</button>`).join('');
+   $('rdays').innerHTML=[['all','Todos'],...BACK.map(d=>[String(d),`${WD[d]} ${d}`])].map(([k,l])=>`<button data-rdd="${k}" aria-pressed="${String(rd)===k}">${l}</button>`).join('');
+   const Of=O.filter(y=>od==='all'||y.d===+od),Rf=R.filter(y=>rd==='all'||y.d===+rd);
+   const minO=Math.min(...O.map(y=>y.x.p)),minR=Math.min(...R.filter(y=>fit(oSel,y).ok).map(y=>y.x.p));
+   const lim=12,oAll=st.om,rAll=st.rm;
+   const rows=(L,kind,all)=>{const show=all?L:L.slice(0,lim);return show.map(y=>{if(kind==='o')return frow('o',y,y.id===x.oid,false,'',minO);const f=fit(oSel,y);return frow('r',y,y.id===x.rid,!f.ok,f.why,minR)}).join('')+(L.length>lim?`<button class="more" data-more="${kind}">${all?'Ver menos':`Ver las ${L.length} opciones`}</button>`:'')};
+   $('olist').innerHTML=rows(Of,'o',oAll);
+   const Rs=[...Rf].sort((a,b)=>(fit(oSel,b).ok-fit(oSel,a).ok)||a.x.p-b.x.p||a.d-b.d);
+   $('rlist').innerHTML=rows(Rs,'r',rAll);
+   $('fpick').innerHTML=`<div><div class="t">${eur(x.fl)}<small>ida y vuelta, los dos</small></div><p>Ida el ${WD[x.g]} ${x.g} a las ${esc(x.bo.dep)} y vuelta el ${WD[x.b]} ${x.b} a las ${esc(x.br.dep)}. ${x.days} días enteros allí y ${x.v} día${x.v>1?'s':''} de vacaciones.</p></div><a class="btn" href="#hotel" data-go="hotel"><svg><use href="#i-bed"/></svg>Ver dónde dormir</a><div class="wk2">${week(x)}</div>`;
+  }
 
   // Hotel
   $('hsub').textContent=`Para vuestro vuelo del ${WD[x.g]} ${x.g} al ${WD[x.b]} ${x.b} de febrero: ${x.n} noches para los dos. Comparado en Booking, Airbnb, Trivago y las webs de los hoteles el 18 de diciembre. Para otras fechas se calcula por noche, así que confirmad el precio al reservar.`;
@@ -705,12 +758,12 @@ function renderTrip(){
   // Plan
   $('days').innerHTML=I.plan.map((p,i)=>`<div class="day"><span class="dn">Día ${i+1}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><a href="${gm(p[2])}" target="_blank" rel="noopener">Ver ${esc(p[2])} en el mapa</a></div>`).join('');
   $('why').innerHTML=I.why.map(s=>`<span>${esc(s)}</span>`).join('');
-  try{history.replaceState(null,'',`#${c}-${x.g}-${x.b}-${st.h[c]||0}`)}catch(e){}
+  try{history.replaceState(null,'',`#${c}-${x.g}-${x.b}-${st.h[c]||0}-${x.bo.dep.replace(':','')}-${x.br.dep.replace(':','')}`)}catch(e){}
 }
 
 /* Hoja de reserva */
 function trip(){const c=st.isl,x=cur(c);return {c,x,I:CAN[c]}}
-function shareURL(){const {c,x}=trip();return location.origin+location.pathname+`#${c}-${x.g}-${x.b}-${st.h[c]||0}`}
+function shareURL(){const {c,x}=trip();return location.origin+location.pathname+`#${c}-${x.g}-${x.b}-${st.h[c]||0}-${x.bo.dep.replace(':','')}-${x.br.dep.replace(':','')}`}
 function shareText(){const {x,I}=trip();return `Nuestro 14 en ${I.t}: del ${WD[x.g]} ${x.g} al ${WD[x.b]} ${x.b} de febrero, en el ${x.ht.n}. Vuelos y hotel ${eur(x.T)} los dos. Míralo aquí: ${shareURL()}`}
 function openSheet(){
   const {c,x,I}=trip(),k=`${c}-${x.k}-${st.h[c]||0}`,d=st.done[k]||{};
@@ -777,7 +830,10 @@ function renderX(){
 function render(){renderTrip();renderX();save()}
 
 /* Estado inicial desde el enlace */
-(()=>{const m=location.hash.match(/^#(LPA|TCI)-(\d+)-(\d+)-(\d)$/);if(m){st.isl=m[1];st.sel[m[1]]=m[2]+'-'+m[3];st.h[m[1]]=+m[4]}})();
+(()=>{const m=location.hash.match(/^#(LPA|TCI)-(\d+)-(\d+)-(\d+)(?:-(\d{4})-(\d{4}))?$/);if(m){const c=m[1];st.isl=c;st.v3=1;st.sel[c]=m[2]+'-'+m[3];st.h={...(st.h||{}),[c]:+m[4]};st.fo=st.fo||{};st.fr=st.fr||{};
+  const t=s=>s&&s.slice(0,2)+':'+s.slice(2);
+  const o=(OUT.MAD[c][+m[2]]||[]).find(x=>x.dep===t(m[5]))||[...(OUT.MAD[c][+m[2]]||[])].sort((a,b)=>a.p-b.p)[0],r=(RET[c][+m[3]]||[]).find(x=>x.dep===t(m[6]))||[...(RET[c][+m[3]]||[]).filter(x=>!/\+1/.test(x.arr))].sort((a,b)=>a.p-b.p)[0];
+  if(o)st.fo[c]=fid(+m[2],o);if(r)st.fr[c]=fid(+m[3],r)}})();
 
 /* Tema */
 const root=document.documentElement;
@@ -789,10 +845,13 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,a,g[role=button]');if(!t)return;
   if(t.dataset.isl){if(st.isl!==t.dataset.isl){st.isl=t.dataset.isl;render();toast(`Has elegido ${CAN[st.isl].t}`)}return}
   if(t.dataset.go){e.preventDefault();$(t.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
-  if(t.dataset.sel){st.sel[st.isl]=t.dataset.sel;render();toast(`Vuelo elegido: ${eur(cur().fl)} los dos. Ahora elige dónde dormir`);return}
+  if(t.dataset.fo){const c=st.isl,before=cur().rid;st.fo[c]=t.dataset.fo;const x=cur();render();toast(x.rid!==before?`Ida elegida. He cambiado la vuelta a la más barata que cuadra: ${x.br.dep} del ${WD[x.b]} ${x.b}`:`Ida elegida. Vuelos: ${eur(x.fl)} los dos`);return}
+  if(t.dataset.fr){if(t.getAttribute('aria-disabled')==='true'){toast('Esta vuelta no cuadra: '+t.title);return}st.fr[st.isl]=t.dataset.fr;render();toast(`Vuelta elegida. Vuelos: ${eur(cur().fl)} los dos. Ahora elige dónde dormir`);return}
+  if(t.dataset.odd){st.od[st.isl]=t.dataset.odd;render();return}
+  if(t.dataset.rdd){st.rd[st.isl]=t.dataset.rdd;render();return}
+  if(t.dataset.more){st[t.dataset.more==='o'?'om':'rm']=!st[t.dataset.more==='o'?'om':'rm'];render();return}
   if(t.dataset.hs){st.hs=t.dataset.hs;render();return}
   if(t.dataset.hf){st.hf=t.dataset.hf;render();return}
-  if(t.dataset.fs){st.fs=t.dataset.fs;render();return}
   if(t.dataset.h!==undefined&&t.matches('[data-h]')){st.h[st.isl]=+t.dataset.h;render();toast(`Alojamiento elegido. Todo junto: ${eur(cur().T)} los dos`);return}
   if('book' in t.dataset||t.id==='book'){openSheet();return}
   if('close' in t.dataset){$('sheet').close();return}

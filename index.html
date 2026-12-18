@@ -464,7 +464,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
  <div class="zone" id="zone"></div>
  <div class="zone carn"><svg><use href="#i-cal"/></svg><span><b>¿Y el Carnaval?</b> Vuestras fechas caen antes de lo más fuerte. En Tenerife, el carnaval de calle de Santa Cruz es del 19 al 28 de febrero. En Gran Canaria, el de Las Palmas sigue hasta el 28 de febrero y el de Maspalomas es en marzo. Por eso los precios del sur no se disparan. Si queréis ver ambiente, en Las Palmas habrá fiesta esos días. Aun así, reservad pronto.</span></div>
  <div class="seg" id="hzon" role="group" aria-label="Zona" style="margin-bottom:10px"></div>
- <div class="hmapw" id="hmapw"><div id="hmap" role="region" aria-label="Mapa de los alojamientos"></div><div class="mtools"><button type="button" id="misla">Ver toda la isla</button><button type="button" id="mzona">Acercar a los hoteles</button></div></div>
+ <div class="hmapw" id="hmapw"><div id="hmap" role="region" aria-label="Mapa de los alojamientos"></div><div class="mtools"><button type="button" id="msat">Satélite</button><button type="button" id="misla">Ver toda la isla</button><button type="button" id="mzona">Acercar a los hoteles</button></div></div>
  <div class="hgrid" id="hgrid"></div>
 </section>
 
@@ -1003,7 +1003,8 @@ function zoneOf(o){const [la,lo]=o.ll;if(lo>-16.57)return 'El Médano';if(lo>-16
 let MAP=null,MLY=null,MAPD=null,MAPK='',MK={},MAPBIG=false;
 const LAND={TCI:[['Aeropuerto Sur (TFS)',28.0445,-16.5725],['Aeropuerto Norte (TFN)',28.4827,-16.3415],['Teide',28.2723,-16.6425],['Santa Cruz',28.4636,-16.2518],['Los Gigantes',28.2436,-16.8416]],LPA:[['Aeropuerto (LPA)',27.9319,-15.3866],['Las Palmas',28.1235,-15.4363],['Dunas de Maspalomas',27.7406,-15.5786]]};
 function mapInit(){if(MAP||!window.L)return !!MAP;MAP=L.map('hmap',{scrollWheelZoom:false,zoomControl:true});
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap, &copy; CARTO'}).addTo(MAP);
+ const TL={m:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}),s:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imágenes &copy; Esri'})};TL.m.addTo(MAP);
+ $('msat').onclick=()=>{const sat=MAP.hasLayer(TL.m);MAP.removeLayer(sat?TL.m:TL.s);(sat?TL.s:TL.m).addTo(MAP);$('msat').textContent=sat?'Mapa':'Satélite'};
  MLY=L.layerGroup().addTo(MAP);MAP.on('zoomend',()=>{const b=MAP.getZoom()>=13;if(b!==MAPBIG){MAPBIG=b;drawMap(true)}});MAP.on('click',()=>MAP.scrollWheelZoom.enable());
  $('misla').onclick=()=>{const c=MAPD.c;MAP.fitBounds(L.latLngBounds([...(LAND[c]||[]).map(l=>[l[1],l[2]]),...MAPD.HL.filter(h=>h.o.ll).map(h=>h.o.ll)]),{padding:[30,30]})};
  $('mzona').onclick=()=>fitH();return true}

@@ -1005,11 +1005,11 @@ const LAND={TCI:[['Aeropuerto Sur (TFS)',28.0445,-16.5725],['Aeropuerto Norte (T
 function mapInit(){if(MAP||!window.L)return !!MAP;MAP=L.map('hmap',{scrollWheelZoom:false,zoomControl:true});
  const TL={m:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}),s:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imágenes &copy; Esri'})};TL.m.addTo(MAP);
  $('msat').onclick=()=>{const sat=MAP.hasLayer(TL.m);MAP.removeLayer(sat?TL.m:TL.s);(sat?TL.s:TL.m).addTo(MAP);$('msat').textContent=sat?'Mapa':'Satélite'};
- MLY=L.layerGroup().addTo(MAP);MAP.on('zoomend',()=>{const b=MAP.getZoom()>=13;if(b!==MAPBIG){MAPBIG=b;drawMap(true)}});MAP.on('click',()=>MAP.scrollWheelZoom.enable());
+ MLY=L.layerGroup().addTo(MAP);MAP.on('zoomend',()=>{const b=MAP.getZoom()>=15;if(b!==MAPBIG){MAPBIG=b;drawMap(true)}});MAP.on('click',()=>MAP.scrollWheelZoom.enable());
  $('misla').onclick=()=>{const c=MAPD.c;MAP.fitBounds(L.latLngBounds([...(LAND[c]||[]).map(l=>[l[1],l[2]]),...MAPD.HL.filter(h=>h.o.ll).map(h=>h.o.ll)]),{padding:[30,30]})};
  $('mzona').onclick=()=>fitH();return true}
 function fitH(){const P=MAPD.HL.filter(h=>h.o.ll).map(h=>h.o.ll);if(P.length)MAP.fitBounds(L.latLngBounds(P),{padding:[40,40],maxZoom:15})}
-function drawMap(keep){if(!MAPD||!mapInit())return;const {HL,c,sel}=MAPD;MLY.clearLayers();MK={};const z=MAP.getZoom?MAP._loaded&&MAP.getZoom():0,big=z>=13;
+function drawMap(keep){if(!MAPD||!mapInit())return;const {HL,c,sel}=MAPD;MLY.clearLayers();MK={};const z=MAP.getZoom?MAP._loaded&&MAP.getZoom():0,big=z>=15;
  (LAND[c]||[]).forEach(([n,la,lo])=>L.marker([la,lo],{icon:L.divIcon({className:'',html:`<span class="lmk">${n}</span>`,iconSize:null}),interactive:false,zIndexOffset:-500}).addTo(MLY));
  HL.forEach(({o,i,p})=>{if(!o.ll)return;const on=i===sel,cl=(o.apt?' ab':'')+(on?' on':'');
   const m=L.marker(o.ll,{icon:L.divIcon({className:'',html:big?`<span class="mk${cl}">${eur(p)}</span>`:`<span class="dot${cl}"></span>`,iconSize:null}),zIndexOffset:on?1000:0,title:o.n}).addTo(MLY);

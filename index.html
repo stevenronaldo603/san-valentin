@@ -157,6 +157,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hc .score b.ab{background:#ff385c;border-radius:7px}
 .zone svg{flex:none;width:22px;height:22px;color:var(--sea);margin-top:1px}
 
+/* Packs */
+.pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pk{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent}
+.pk.best{border-color:var(--love)}
+.pk .img{height:110px;position:relative}.pk .img svg{width:100%;height:100%;display:block}
+.pk .img .badge{position:absolute;left:12px;top:12px}
+.pk .bd{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pk h3{font-size:22px}
+.pk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.pk li{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:start}
+.pk li svg{width:18px;height:18px;color:var(--love);margin-top:2px}
+.pk li b{font-weight:700}
+.pk li span.m{display:block;color:var(--mute)}
+.pk li .p{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pk .tot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pk .tot .n{font:800 32px/1 var(--display);font-variant-numeric:tabular-nums}
+.pk .tot .n small{display:block;font:600 12.5px var(--body);color:var(--mute);margin-top:4px}
+.pk .why{font-size:14.5px;color:var(--mute);margin:0}
+.safe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.safe>div{background:var(--sea-soft);border-radius:var(--r-md);padding:14px 16px}
+.safe h3{font-size:16px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.safe h3 svg{width:18px;height:18px;color:var(--sea);flex:none}
+.safe p{font-size:14px}
+.safe a{display:inline-block;margin-top:6px;font-weight:700;color:var(--sea);font-size:14px}
+@media (max-width:900px){.pks{grid-template-columns:1fr}.safe{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.safe{grid-template-columns:1fr}}
+
 /* Vuelos ida y vuelta */
 .fx2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fcol{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -350,7 +377,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
  <div class="wrap">
   <a class="brand" href="#viaje" aria-label="Nuestro 14, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#d92b58"/><path fill="#fff" d="M16 24s-7-4.3-8.6-8.5C6.3 12.4 8.2 9 11.3 9c1.9 0 3.2 1 3.8 2.2h1.8C17.5 10 18.8 9 20.7 9c3.1 0 5 3.4 3.9 6.5C23 19.7 16 24 16 24z"/></svg>Nuestro 14</a>
   <nav class="nav" aria-label="Secciones">
-   <a href="#viaje">El viaje</a><a href="#fechas">Vuelos</a><a href="#hotel">Dónde dormir</a><a href="#resumen">Todo junto</a><a href="#plan">Plan</a><a href="#ahorro">Ahorrar</a><a href="#otros">Otros destinos</a>
+   <a href="#viaje">El viaje</a><a href="#pack">Packs</a><a href="#fechas">Vuelos</a><a href="#hotel">Dónde dormir</a><a href="#resumen">Todo junto</a><a href="#plan">Plan</a><a href="#ahorro">Ahorrar</a><a href="#otros">Otros destinos</a>
   </nav>
   <button class="iconbtn" id="theme" aria-label="Cambiar entre modo claro y oscuro"><svg><use href="#i-moon"/></svg></button>
   <button class="iconbtn" id="sharetop" aria-label="Compartir este viaje"><svg><use href="#i-share"/></svg></button>
@@ -372,6 +399,17 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
    <div class="perf"></div>
    <div class="pgrid" id="pgrid"></div>
   </article>
+ </div>
+</section>
+
+<section class="sec wrap" id="pack" aria-labelledby="h-pk">
+ <div class="sh"><div><h2 id="h-pk">Los packs que os recomiendo</h2><p>Vuelo, hotel y coche ya combinados, reservando cada cosa en su web oficial, que es lo más barato y lo más seguro. Todos son para Tenerife, del sábado 13 al miércoles 17, con 3 días de vacaciones.</p></div></div>
+ <div class="pks" id="pks"></div>
+ <div class="safe">
+  <div><h3><svg><use href="#i-plane"/></svg>Vuelos: directos en la aerolínea</h3><p>Comprad en iberiaexpress.com y no en agencias online. La OCU ha recogido unas 1.300 reclamaciones contra eDreams en poco más de un año, sobre todo por cobros de su suscripción Prime. Si algo falla, con la aerolínea reclamáis directamente.</p></div>
+  <div><h3><svg><use href="#i-bed"/></svg>Hotel: en su propia web</h3><p>Suele ser más barato que en Booking y tiene ventajas: el código XMAS26 en H10, cenas de regalo en Meliá o cancelación gratis. Pagad siempre con tarjeta y guardad el correo de confirmación.</p></div>
+  <div><h3><svg><use href="#i-map"/></svg>Coche: Cicar o AutoReisen</h3><p>Son empresas canarias con todo riesgo sin franquicia y sin depósito, y tienen oficina en los dos aeropuertos. Evitad las low cost que bloquean unos 1.200 € en la tarjeta. Sin coche, la guagua 343 une el aeropuerto Norte con Costa Adeje.</p></div>
+  <div><h3><svg><use href="#i-tag"/></svg>¿Y un pack de vuelo + hotel?</h3><p>Iberia vende paquetes con garantía de devolveros la diferencia si encontráis el mismo viaje más barato. Comparad su precio con el de estos packs antes de pagar.</p><a href="https://www.iberia.com/es/flight+hotel/" target="_blank" rel="noopener">Ver vuelo + hotel en Iberia</a></div>
  </div>
 </section>
 
@@ -827,7 +865,25 @@ function renderX(){
   $('count').textContent=!r.length?'':st.d==='all'?`${r.length} destinos, con la mejor fecha de cada uno. Elige un destino arriba para ver todas sus fechas.`:`${r.length} fechas para ${DEST[st.d]}. Toca una para ver horarios, hotel y planes.`;
   $('list').innerHTML=r.length?r.map(row).join(''):'<p class="muted">Con estos filtros no hay viajes. Prueba con «Me da igual» en los días de vacaciones.</p>';
 }
-function render(){renderTrip();renderX();save()}
+const PACKS=[
+ {k:'Mi favorito para vosotros',best:1,n:'Pack playa, solo adultos',h:'H10 Gran Tinerfe',why:'Hotel solo para adultos en primera línea de playa, con desayuno. En su web, con el código XMAS26 (hasta un 20 % menos) y H10 Rewards (un 5 % más), puede bajar bastante.',save:'Con el descuento máximo de XMAS26, unos 1.000 €'},
+ {k:'El más barato que merece la pena',n:'Pack calidad-precio',h:'MYND Adeje',why:'La mejor nota de todos (9,3), solo para adultos, con desayuno y piscina en la azotea. Está en una zona tranquila a 15 minutos en coche de las playas. Cancelación gratis hasta el 30 de enero.'},
+ {k:'Capricho para el 14',n:'Pack romántico',h:'Meliá Jardines del Teide',why:'Hotel de 5 estrellas para mayores de 16 años en la Milla de Oro de Costa Adeje, con desayuno. Reservando en melia.com os invitan a cenar en uno de sus restaurantes.'}];
+const PF={o:'13|20:50|Iberia Express',r:'17|14:05|Iberia Express'};
+function renderPacks(){
+  const c='TCI',I=CAN[c],O=legsO(c),R=legsR(c),o=O.find(y=>y.id===PF.o),r=R.find(y=>y.id===PF.r);if(!o||!r){$('pks').innerHTML='';return}
+  const [u1]=fly(o.x.air,'MAD',o.x.ap,o.d),[u2]=fly(r.x.air,r.x.ap,'MAD',r.d),fl=(o.x.p+r.x.p)*2;
+  $('pks').innerHTML=PACKS.map((p,j)=>{const hi=I.hotels.findIndex(h=>h.n===p.h);if(hi<0)return '';const ht=I.hotels[hi],n=r.d-o.d,hc=Math.round(ht.t/4*n);
+   return `<article class="pk${p.best?' best':''}"><div class="img">${art(c,j)}<span class="badge${p.best?' love':''}">${esc(p.k)}</span></div><div class="bd"><h3>${esc(p.n)}</h3><ul>
+    <li><svg><use href="#i-plane"/></svg><span><b>Ida, sáb 13, ${esc(o.x.dep)}</b><span class="m">${esc(o.x.air)}, Madrid a ${esc(o.x.ap)}. Llegáis a las ${esc(o.x.arr)}</span></span><span class="p">${eur(o.x.p*2)}</span></li>
+    <li><svg><use href="#i-plane" transform="rotate(180 12 12)"/></svg><span><b>Vuelta, mié 17, ${esc(r.x.dep)}</b><span class="m">En Madrid a las ${esc(r.x.arr)}. Sin madrugar</span></span><span class="p">${eur(r.x.p*2)}</span></li>
+    <li><svg><use href="#i-bed"/></svg><span><b>${esc(ht.n)}</b><span class="m">${n} noches. ${esc(ht.x)}. Nota ${ht.s}</span></span><span class="p">${eur(hc)}</span></li>
+    <li><svg><use href="#i-map"/></svg><span><b>Coche con Cicar</b><span class="m">Recogida y entrega en el aeropuerto Norte, todo riesgo y sin depósito</span></span><span class="p">aparte</span></li></ul>
+    <p class="why">${esc(p.why)}</p>
+    <div class="tot"><div class="n">${eur(fl+hc)}<small>vuelos y hotel, los dos${p.save?'. '+esc(p.save):''}</small></div><button class="btn sm" data-pack="${j}">Elegir este pack</button></div></div></article>`}).join('');
+}
+function render(){
+  renderPacks();renderTrip();renderX();save()}
 
 /* Estado inicial desde el enlace */
 (()=>{const m=location.hash.match(/^#(LPA|TCI)-(\d+)-(\d+)-(\d+)(?:-(\d{4})-(\d{4}))?$/);if(m){const c=m[1];st.isl=c;st.v3=1;st.sel[c]=m[2]+'-'+m[3];st.h={...(st.h||{}),[c]:+m[4]};st.fo=st.fo||{};st.fr=st.fr||{};
@@ -850,6 +906,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.odd){st.od[st.isl]=t.dataset.odd;render();return}
   if(t.dataset.rdd){st.rd[st.isl]=t.dataset.rdd;render();return}
   if(t.dataset.more){st[t.dataset.more==='o'?'om':'rm']=!st[t.dataset.more==='o'?'om':'rm'];render();return}
+  if(t.dataset.pack!==undefined&&t.matches('[data-pack]')){const p=PACKS[+t.dataset.pack],c='TCI',hi=CAN[c].hotels.findIndex(h=>h.n===p.h);st.isl=c;st.fo[c]=PF.o;st.fr[c]=PF.r;st.h[c]=hi;render();toast(`Pack elegido: ${eur(cur().T)} los dos`);$('resumen').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   if(t.dataset.hs){st.hs=t.dataset.hs;render();return}
   if(t.dataset.hf){st.hf=t.dataset.hf;render();return}
   if(t.dataset.h!==undefined&&t.matches('[data-h]')){st.h[st.isl]=+t.dataset.h;render();toast(`Alojamiento elegido. Todo junto: ${eur(cur().T)} los dos`);return}
@@ -875,7 +932,7 @@ new IntersectionObserver(([en])=>dock.classList.toggle('on',!en.isIntersecting&&
 addEventListener('scroll',()=>$('top').classList.toggle('sc',scrollY>8),{passive:true});
 const links=[...document.querySelectorAll('.nav a,.tabbar a')];
 const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const id=en.target.id;links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id))}},{rootMargin:'-45% 0px -50% 0px'});
-['viaje','fechas','hotel','resumen','plan','ahorro','otros'].forEach(id=>io.observe($(id)));
+['viaje','pack','fechas','hotel','resumen','plan','ahorro','otros'].forEach(id=>io.observe($(id)));
 document.querySelectorAll('.nav a,.tabbar a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.getAttribute('href').slice(1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
 
 render();

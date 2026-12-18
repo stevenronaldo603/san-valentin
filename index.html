@@ -403,7 +403,8 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 </section>
 
 <section class="sec wrap" id="pack" aria-labelledby="h-pk">
- <div class="sh"><div><h2 id="h-pk">Los packs que os recomiendo</h2><p>Vuelo, hotel y coche ya combinados, reservando cada cosa en su web oficial, que es lo más barato y lo más seguro. Todos son para Tenerife, del sábado 13 al miércoles 17, con 3 días de vacaciones.</p></div></div>
+ <div class="sh"><div><h2 id="h-pk">Los packs que os recomiendo</h2><p>Vuelo, hotel y coche ya combinados, reservando cada cosa en su web oficial, que es lo más barato y lo más seguro. Todos son para Tenerife. Elige hasta qué día os quedáis.</p></div>
+  <div class="seg" id="pdur" role="group" aria-label="Duración del pack"></div></div>
  <div class="pks" id="pks"></div>
  <div class="safe">
   <div><h3><svg><use href="#i-plane"/></svg>Vuelos: directos en la aerolínea</h3><p>Comprad en iberiaexpress.com y no en agencias online. La OCU ha recogido unas 1.300 reclamaciones contra eDreams en poco más de un año, sobre todo por cobros de su suscripción Prime. Si algo falla, con la aerolínea reclamáis directamente.</p></div>
@@ -866,21 +867,24 @@ function renderX(){
   $('list').innerHTML=r.length?r.map(row).join(''):'<p class="muted">Con estos filtros no hay viajes. Prueba con «Me da igual» en los días de vacaciones.</p>';
 }
 const PACKS=[
- {k:'Mi favorito para vosotros',best:1,n:'Pack playa, solo adultos',h:'H10 Gran Tinerfe',why:'Hotel solo para adultos en primera línea de playa, con desayuno. En su web, con el código XMAS26 (hasta un 20 % menos) y H10 Rewards (un 5 % más), puede bajar bastante.',save:'Con el descuento máximo de XMAS26, unos 1.000 €'},
+ {k:'Mi favorito para vosotros',best:1,n:'Pack playa, solo adultos',h:'H10 Gran Tinerfe',why:'Hotel solo para adultos en primera línea de playa, con desayuno. En su web, con el código XMAS26 (hasta un 20 % menos) y H10 Rewards (un 5 % más), puede bajar bastante.',save:(fl,hc)=>`Con el descuento máximo de XMAS26, unos ${eur(fl+hc*0.8)}`},
  {k:'El más barato que merece la pena',n:'Pack calidad-precio',h:'MYND Adeje',why:'La mejor nota de todos (9,3), solo para adultos, con desayuno y piscina en la azotea. Está en una zona tranquila a 15 minutos en coche de las playas. Cancelación gratis hasta el 30 de enero.'},
  {k:'Capricho para el 14',n:'Pack romántico',h:'Meliá Jardines del Teide',why:'Hotel de 5 estrellas para mayores de 16 años en la Milla de Oro de Costa Adeje, con desayuno. Reservando en melia.com os invitan a cenar en uno de sus restaurantes.'}];
-const PF={o:'13|20:50|Iberia Express',r:'17|14:05|Iberia Express'};
+const PFR={18:'18|14:05|Iberia Express',17:'17|14:05|Iberia Express'};
+const PF={o:'13|20:50|Iberia Express',get r(){return PFR[st.pd||18]}};
 function renderPacks(){
+  st.pd=st.pd||18;
+  $('pdur').innerHTML=[[18,'Hasta el jue 18 (4 días de vacaciones)'],[17,'Hasta el mié 17 (3 días)']].map(([d,l])=>`<button data-pd="${d}" aria-pressed="${st.pd===d}">${l}</button>`).join('');
   const c='TCI',I=CAN[c],O=legsO(c),R=legsR(c),o=O.find(y=>y.id===PF.o),r=R.find(y=>y.id===PF.r);if(!o||!r){$('pks').innerHTML='';return}
   const [u1]=fly(o.x.air,'MAD',o.x.ap,o.d),[u2]=fly(r.x.air,r.x.ap,'MAD',r.d),fl=(o.x.p+r.x.p)*2;
   $('pks').innerHTML=PACKS.map((p,j)=>{const hi=I.hotels.findIndex(h=>h.n===p.h);if(hi<0)return '';const ht=I.hotels[hi],n=r.d-o.d,hc=Math.round(ht.t/4*n);
    return `<article class="pk${p.best?' best':''}"><div class="img">${art(c,j)}<span class="badge${p.best?' love':''}">${esc(p.k)}</span></div><div class="bd"><h3>${esc(p.n)}</h3><ul>
     <li><svg><use href="#i-plane"/></svg><span><b>Ida, sáb 13, ${esc(o.x.dep)}</b><span class="m">${esc(o.x.air)}, Madrid a ${esc(o.x.ap)}. Llegáis a las ${esc(o.x.arr)}</span></span><span class="p">${eur(o.x.p*2)}</span></li>
-    <li><svg><use href="#i-plane" transform="rotate(180 12 12)"/></svg><span><b>Vuelta, mié 17, ${esc(r.x.dep)}</b><span class="m">En Madrid a las ${esc(r.x.arr)}. Sin madrugar</span></span><span class="p">${eur(r.x.p*2)}</span></li>
+    <li><svg><use href="#i-plane" transform="rotate(180 12 12)"/></svg><span><b>Vuelta, ${WD[r.d]} ${r.d}, ${esc(r.x.dep)}</b><span class="m">En Madrid a las ${esc(r.x.arr)}. Sin madrugar</span></span><span class="p">${eur(r.x.p*2)}</span></li>
     <li><svg><use href="#i-bed"/></svg><span><b>${esc(ht.n)}</b><span class="m">${n} noches. ${esc(ht.x)}. Nota ${ht.s}</span></span><span class="p">${eur(hc)}</span></li>
     <li><svg><use href="#i-map"/></svg><span><b>Coche con Cicar</b><span class="m">Recogida y entrega en el aeropuerto Norte, todo riesgo y sin depósito</span></span><span class="p">aparte</span></li></ul>
     <p class="why">${esc(p.why)}</p>
-    <div class="tot"><div class="n">${eur(fl+hc)}<small>vuelos y hotel, los dos${p.save?'. '+esc(p.save):''}</small></div><button class="btn sm" data-pack="${j}">Elegir este pack</button></div></div></article>`}).join('');
+    <div class="tot"><div class="n">${eur(fl+hc)}<small>vuelos y hotel, los dos. ${n} noches, ${fit(o,r).days} días enteros allí y ${fit(o,r).v} de vacaciones${p.save?'. '+esc(p.save(fl,hc)):''}</small></div><button class="btn sm" data-pack="${j}">Elegir este pack</button></div></div></article>`}).join('');
 }
 function render(){
   renderPacks();renderTrip();renderX();save()}
@@ -907,6 +911,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.rdd){st.rd[st.isl]=t.dataset.rdd;render();return}
   if(t.dataset.more){st[t.dataset.more==='o'?'om':'rm']=!st[t.dataset.more==='o'?'om':'rm'];render();return}
   if(t.dataset.pack!==undefined&&t.matches('[data-pack]')){const p=PACKS[+t.dataset.pack],c='TCI',hi=CAN[c].hotels.findIndex(h=>h.n===p.h);st.isl=c;st.fo[c]=PF.o;st.fr[c]=PF.r;st.h[c]=hi;render();toast(`Pack elegido: ${eur(cur().T)} los dos`);$('resumen').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+  if(t.dataset.pd){st.pd=+t.dataset.pd;render();return}
   if(t.dataset.hs){st.hs=t.dataset.hs;render();return}
   if(t.dataset.hf){st.hf=t.dataset.hf;render();return}
   if(t.dataset.h!==undefined&&t.matches('[data-h]')){st.h[st.isl]=+t.dataset.h;render();toast(`Alojamiento elegido. Todo junto: ${eur(cur().T)} los dos`);return}

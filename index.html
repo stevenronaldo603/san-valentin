@@ -431,6 +431,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 <section class="sec wrap" id="pack" aria-labelledby="h-pk">
  <div class="sh"><div><h2 id="h-pk">Los packs que os recomiendo</h2><p>Vuelo, alojamiento y coche ya combinados y sumados en el precio, reservando cada cosa en su web oficial, que es lo más barato y lo más seguro. Todos son para Tenerife y caben en tus 4 días de vacaciones, volviendo a Madrid antes de la noche del último día.</p></div>
   <div id="pdur" hidden></div></div>
+ <div class="seg" id="pfil" role="group" aria-label="Filtrar packs" style="margin-bottom:14px"></div>
  <div class="pks" id="pks"></div>
  <div class="safe">
   <div><h3><svg><use href="#i-plane"/></svg>Vuelos: directos en la aerolínea</h3><p>Comprad en iberiaexpress.com y no en agencias online. La OCU ha recogido unas 1.300 reclamaciones contra eDreams en poco más de un año, sobre todo por cobros de su suscripción Prime. Si algo falla, con la aerolínea reclamáis directamente.</p></div>
@@ -996,6 +997,14 @@ const PACKS=[
  {k:'Menos de 500 €',low:1,n:'Apartamento con vistas al mar en el sur',h:'Casa Mari Carmen',f:'corto',why:'Apartamento entero de 2 dormitorios con terraza y vistas al mar, en la montaña de Adeje, en el sur, donde hace más sol. Está a unos 25 minutos en coche de las playas de Costa Adeje, así que necesitáis coche (ya va incluido). Nota 8,0 con 87 opiniones.'},
  {k:'Menos de 500 €',low:1,n:'Apartamento junto a Puerto de la Cruz',h:'Casa Pablo III',f:'corto',why:'Apartamento entero muy tranquilo, con patio, a 12 minutos andando de la playa de Los Roques y a 5 minutos en coche de Puerto de la Cruz. Nota 9,4. En el norte hace algo más fresco y hay más nubes que en el sur, pero es más verde y auténtico, y las playas del sur quedan a una hora en coche.'},
  {k:'Menos de 500 €',low:1,n:'Vistas al mar en Garachico',h:'Terrazas Malpaís',f:'corto',why:'Apartamento con terraza y vistas al mar junto a Garachico, uno de los pueblos más bonitos de la isla, con piscinas naturales de lava. Nota 8,9 sobre 142 opiniones. En el norte hace algo más fresco y hay más nubes que en el sur, pero es más verde y auténtico, y las playas del sur quedan a una hora en coche.'},
+ {k:'Menos de 500 €',low:1,n:'Estudio en Los Silos',h:'Estudio Casco Los Silos',f:'corto',why:'Apartamento entero con patio en el casco de Los Silos, un pueblo tranquilo a 10 minutos de Garachico y de la playa de Agua Dulce. Nota 8,9 sobre 162 opiniones. En el norte hace algo más fresco y hay más nubes que en el sur, pero es más verde, y las playas del sur quedan a una hora en coche.'},
+ {k:'Menos de 500 €',low:1,n:'Estudio con piscina en el noroeste',h:'Euphorbia Suites',f:'corto',why:'Estudio con piscina y jardín en Los Silos, cerca de Garachico y de los acantilados de Teno. Nota 8,5 sobre 350 opiniones. En el norte hace algo más fresco y hay más nubes que en el sur, pero es más verde, y las playas del sur quedan a una hora en coche.'},
+ {k:'Menos de 500 €',low:1,n:'Junto al aeropuerto, en La Laguna',h:'Estudio Mario',f:'corto',why:'Apartamento entero con jardín y parking a 10 minutos del aeropuerto Norte y cerca de La Laguna, ciudad Patrimonio de la Humanidad. Nota 9,0 sobre 106 opiniones. En el norte hace algo más fresco y hay más nubes que en el sur, pero es más verde, y las playas del sur quedan a una hora en coche.'},
+ {k:'Menos de 500 €',low:1,n:'Junto al mar en Candelaria',h:'VV Lava 8',f:'corto',why:'Apartamento entero a 11 minutos andando de la playa en Candelaria, en la costa este, a media hora del aeropuerto Norte y del sur. Allí hace más sol que en el norte. Nota 9,3.'},
+ {k:'Menos de 500 €',low:1,n:'Pueblo del Drago, en Icod',h:'Apartamento El Adoquín',f:'corto',why:'Apartamento entero en el centro de Icod de los Vinos, junto al Drago milenario y a 2 km de la playa de San Marcos. Nota 9,4 sobre 63 opiniones. En el norte hace algo más fresco y hay más nubes que en el sur, pero es más verde, y las playas del sur quedan a una hora en coche.'},
+ {k:'Menos de 500 €',low:1,n:'Vistas al mar en Tacoronte',h:'Tenerife Anahata Relax',f:'corto',why:'Apartamento con vistas al mar y piscina, a 8 minutos andando de la playa de La Arena y a 15 minutos del aeropuerto Norte. Nota 9,8. En el norte hace algo más fresco y hay más nubes que en el sur, pero es más verde, y las playas del sur quedan a una hora en coche.'},
+ {k:'Menos de 500 €',low:1,n:'Hotel con encanto en La Orotava',h:'Hotel Rural Orotava',f:'corto',why:'Hotel rural en una casa canaria antigua del casco histórico de La Orotava, con cocina casera. Nota 8,7 sobre 565 opiniones. En el norte hace algo más fresco y hay más nubes que en el sur, pero es más verde, y las playas del sur quedan a una hora en coche.'},
+ {k:'Menos de 500 €',low:1,n:'Apartamento en Puerto de la Cruz',h:'The Blue Corner Apartments',f:'corto',why:'Apartamento entero de 1 dormitorio a 700 metros del Lago Martiánez, en Puerto de la Cruz. Nota 8,6 sobre 542 opiniones. En el norte hace algo más fresco y hay más nubes que en el sur, pero es más verde, y las playas del sur quedan a una hora en coche.'},
  {k:'Menos de 500 €',low:1,n:'Junto a la playa en el sur',h:'Tulum Médano Beach',f:'barato',why:'Apartamento a 50 metros de la playa en El Médano, un pueblo surfero, con nota 9,2. Son 5 noches, hasta el jueves 18. Suele hacer viento y está a una hora del aeropuerto Norte, así que mejor con coche (ya va incluido).'},
  {k:'Mi favorito para vosotros',best:1,n:'Playa y solo adultos',h:'H10 Gran Tinerfe',f:'barato',why:'Hotel solo para adultos en primera línea de playa, con desayuno, y los vuelos más baratos. En su web, con el código XMAS26 (hasta un 20 % menos) y H10 Rewards (un 5 % más), puede bajar bastante.',save:(fl,hc,cp)=>`Con el descuento máximo de XMAS26, unos ${eur(fl+hc*0.8+cp)}`},
  {k:'El más barato',n:'Apartamento para los dos',h:'Sunnyland Paraíso Sur',f:'barato',why:'Apartamento entero en Playa Paraíso con una nota de 4,93 sobre 114 opiniones. Cancelación gratis y no pagáis nada al reservar. No lleva desayuno, pero tiene cocina.'},
@@ -1008,7 +1017,13 @@ const CARP={4:107,5:134};
 function renderPacks(){
   const c='TCI',I=CAN[c],O=legsO(c),R=legsR(c);
   $('pdur').innerHTML='';
-  $('pks').innerHTML=PACKS.map((p,j)=>{const F=PFL[p.f],o=O.find(y=>y.id===F.o),r=R.find(y=>y.id===F.r);const hi=I.hotels.findIndex(h=>h.n===p.h);if(hi<0||!o||!r)return '';const ht=I.hotels[hi],n=r.d-o.d,hc=Math.round(ht.t/4*n),fl=(o.x.p+r.x.p)*2,ft=fit(o,r);
+  st.pf=st.pf||'all';
+  const tot=p=>{const F=PFL[p.f],o=O.find(y=>y.id===F.o),r=R.find(y=>y.id===F.r),ht=I.hotels.find(h=>h.n===p.h);if(!o||!r||!ht)return 1e9;const n=r.d-o.d;return (o.x.p+r.x.p)*2+Math.round(ht.t/4*n)+(CARP[n]||n*27)};
+  const NO=h=>{const x=I.hotels.find(y=>y.n===h);return x&&x.ll&&x.ll[0]>28.3};
+  const cnt={all:PACKS.length,b5:PACKS.filter(p=>tot(p)<500).length,no:PACKS.filter(p=>NO(p.h)).length,su:PACKS.filter(p=>!NO(p.h)).length};
+  $('pfil').innerHTML=[['all','Todos'],['b5','Menos de 500 €'],['no','Norte y este'],['su','Sur']].map(([k,l])=>`<button data-pf="${k}" aria-pressed="${st.pf===k}">${l} <small>${cnt[k]}</small></button>`).join('');
+  const ORD=PACKS.map((p,j)=>({p,j,T:tot(p)})).filter(({p,T})=>st.pf==='all'||st.pf==='b5'&&T<500||st.pf==='no'&&NO(p.h)||st.pf==='su'&&!NO(p.h)).sort((a,b)=>(b.p.best2?1:0)-(a.p.best2?1:0)||a.T-b.T);
+  $('pks').innerHTML=ORD.map(({p,j})=>{const F=PFL[p.f],o=O.find(y=>y.id===F.o),r=R.find(y=>y.id===F.r);const hi=I.hotels.findIndex(h=>h.n===p.h);if(hi<0||!o||!r)return '';const ht=I.hotels[hi],n=r.d-o.d,hc=Math.round(ht.t/4*n),fl=(o.x.p+r.x.p)*2,ft=fit(o,r);
    const cp=CARP[n]||Math.round(n*27),same=o.x.ap===r.x.ap,exact=same&&o.x.ap==='TFN';const car=(same?`Fiat 500 o similar, recogida y entrega en el aeropuerto ${APN[o.x.ap]}`:`Fiat 500 o similar, recogida en el aeropuerto ${APN[o.x.ap]} y entrega en el ${APN[r.x.ap]}`)+`. Seguro a todo riesgo sin franquicia, sin depósito y km ilimitados${exact?'':'. Precio aproximado: confirmadlo en cicar.com'}`;const T=fl+hc+cp,k=p.low?(T<500?(p.best2?p.k:'Menos de 500 €'):'Barato'):p.k;
    return `<article class="pk${p.best?' best':''}"><div class="img">${art(c,j%3)}<span class="badge${p.best?' love':p.low&&T<500?' web':''}">${esc(k)}</span></div><div class="bd"><h3>${esc(p.n)}</h3><p class="m" style="margin:-4px 0 8px;color:var(--mut,#667)">${F.l}</p><ul>
     <li><svg><use href="#i-plane"/></svg><span><b>Ida, ${WD[o.d]} ${o.d}, ${esc(o.x.dep)}</b><span class="m">${esc(o.x.air)}, Madrid a Tenerife ${APN[o.x.ap]}. Llegáis a las ${esc(o.x.arr)}</span></span><span class="p">${eur(o.x.p*2)}</span></li>
@@ -1070,6 +1085,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.pd){st.pd=+t.dataset.pd;render();return}
   if(t.dataset.hs){st.hs=t.dataset.hs;render();return}
   if(t.dataset.hf){st.hf=t.dataset.hf;render();return}
+  if(t.dataset.pf){st.pf=t.dataset.pf;renderPacks();return}
   if(t.dataset.hz){st.hz=t.dataset.hz;MAPK='';render();return}
   if(t.dataset.mapto){mapTo(+t.dataset.mapto);return}
   if(t.dataset.h!==undefined&&t.matches('[data-h]')){st.h[st.isl]=+t.dataset.h;render();toast(`Alojamiento elegido. Todo junto: ${eur(cur().T)} los dos`);return}
